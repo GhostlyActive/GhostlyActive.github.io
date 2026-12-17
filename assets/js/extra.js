@@ -108,22 +108,6 @@ function buildCard(card) {
   return article;
 }
 
-/** Adds the unlisted clients to the "Built for" line, skipping names already on it. */
-function addClients(cards) {
-  const list = document.querySelector(".clients__list");
-  if (!list) return;
-
-  const shown = new Set(list.textContent.split("·").map((name) => name.trim()));
-  const fresh = [];
-  for (const { client } of cards) {
-    if (client && !shown.has(client)) {
-      shown.add(client);
-      fresh.push(client);
-    }
-  }
-  if (fresh.length > 0) list.textContent += ` · ${fresh.join(" · ")}`;
-}
-
 async function unlock() {
   const token = readKey();
   const grid = document.querySelector("#studio-grid");
@@ -148,7 +132,6 @@ async function unlock() {
   // Appended in the order extra.json lists them, after the public cards, which
   // keep the order they have in the markup. Both orders are deliberate.
   grid.append(...cards.map(buildCard));
-  addClients(cards);
 
   try {
     sessionStorage.setItem(STORE_KEY, token);

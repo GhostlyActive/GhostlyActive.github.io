@@ -22,6 +22,19 @@ function readTopics(element) {
     .filter(Boolean);
 }
 
+/**
+ * Chips that read differently from the topic they stand for. The topic itself
+ * stays as it is: the encrypted cards and links already sent out use it too.
+ */
+function readLabels(bar) {
+  return new Map(
+    (bar.dataset.topicLabels || "")
+      .split("|")
+      .filter(Boolean)
+      .map((pair) => pair.split("=").map((part) => part.trim())),
+  );
+}
+
 function buildBar(bar) {
   const grid = document.querySelector(bar.dataset.filter);
   if (!grid) return;
@@ -30,6 +43,7 @@ function buildBar(bar) {
   if (cards.length === 0) return;
 
   const label = bar.dataset.filterLabel || "projects";
+  const topicLabels = readLabels(bar);
   const paramKey = (bar.dataset.filter || "").replace(/^#/, "").replace(/-grid$/, "");
   const topics = readTopics(bar).filter((topic) =>
     cards.some((card) => readTopics(card).includes(topic)),
@@ -49,7 +63,7 @@ function buildBar(bar) {
     chip.type = "button";
     chip.className = "filter__chip";
     chip.setAttribute("aria-pressed", String(topic === null));
-    chip.append(topic === null ? "All" : topic);
+    chip.append(topic === null ? "All" : (topicLabels.get(topic) ?? topic));
 
     const count = document.createElement("span");
     count.className = "filter__count";
@@ -77,6 +91,10 @@ function buildBar(bar) {
       if (active) status.textContent = `${matching.length} of ${cards.length} ${label} shown.`;
     }
 
+    // Big and small cards are laid out for the full set. A selection leaves holes
+    // in that pattern, so a filtered grid shows all of its cards at one size.
+    if (selected === null) delete grid.dataset.filtered;
+
     const leaving = [];
     for (const card of cards) {
       if (selected === null || readTopics(card).includes(selected)) {
@@ -95,6 +113,7 @@ function buildBar(bar) {
       bar,
       setTimeout(() => {
         for (const card of leaving) card.hidden = true;
+        if (selected !== null) grid.dataset.filtered = "";
       }, FADE_MS),
     );
   }
@@ -117,6 +136,8 @@ function buildAll() {
     card.hidden = false;
     card.classList.remove("is-leaving");
   }
+
+  for (const grid of document.querySelectorAll("[data-filtered]")) delete grid.dataset.filtered;
 
   for (const bar of document.querySelectorAll(".filter[data-filter]")) {
     bar.replaceChildren();

@@ -51,7 +51,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="#builds">Builds</a></li>
-      <li><a href="#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -69,17 +69,17 @@
         <div>
           <h1>Software engineer for <em>interactive systems</em> — from 8 KB of SRAM to Unreal Engine 5.</h1>
           <p class="hero__lede">
-            In my day job I build the software inside museum exhibits, expo stations and industrial
+            At work I build the software inside museum exhibits, expo stations and industrial
             demonstrators<span class="hero__lede-detail">: Unity and Unreal on the screen, Arduino,
-            Raspberry Pi and field buses behind it, augmented reality on iPads locked onto physical
-            models</span>. Trained as an electrical engineer, I spend my own time at the other end
-            of the stack: renderers and firmware written from scratch, some on chips with 8 KB of
-            RAM.
+            Raspberry Pi and field buses behind it, and augmented reality that locks onto physical
+            models</span>. I trained as an electrical engineer, and in my own time I go to the other
+            end of the stack: renderers and firmware written from scratch, some of them for chips
+            with only a few kilobytes of memory.
           </p>
 
           <div class="hero__actions">
             <a class="btn btn--primary" href="#builds">Own builds</a>
-            <a class="btn" href="#studio">Client work</a>
+            <a class="btn" href="#studio">From work</a>
             <a class="btn btn--aside" href="https://github.com/GhostlyActive" rel="noopener">GitHub</a>
             <a class="btn btn--aside" href="https://www.youtube.com/@GhostlyActive/videos" rel="noopener">YouTube</a>
           </div>
@@ -138,8 +138,8 @@
         <h2>Things I built to find out how they work</h2>
         <p>
           Projects where the part that matters is written rather than imported: the renderer, the
-          world model, the firmware. No game engine anywhere, and on the microcontroller builds
-          no operating system either. Every one of them has source on GitHub.
+          world model, the firmware. None of them uses a game engine, and every one of them has
+          its source on GitHub.
         </p>
       </div>
 
@@ -194,15 +194,15 @@
             <p class="work-card__kicker">C# · raylib</p>
             <h3 class="work-card__title"><a href="projects/voxel-terraformer.html">VoxelTerraformer</a></h3>
             <p class="work-card__desc">
-              A voxel engine in C# and raylib with four games on top: a terraforming sandbox, a
-              rocket-defence game, a cave dive, and a solar system with planets kilometres across,
-              atmospheres and real gravity. One world, three representations — blocks, sculpt,
+              A voxel engine in C# and raylib with five games on top: a terraforming sandbox, a
+              rocket-defence game, a cave dive, a solar system with planets kilometres across, and
+              an instant camera whose photos become real. One world, three representations — blocks, sculpt,
               marching-cubes smooth — switched mid-play without losing an edit.
             </p>
             <ul class="tag-row">
               <li class="tag tag--accent">C#</li>
               <li class="tag">raylib</li>
-              <li class="tag">4 games</li>
+              <li class="tag">5 games</li>
               <li class="tag">Marching cubes</li>
               <li class="tag">LOD</li>
               <li class="tag">Playable build</li>
@@ -258,7 +258,7 @@
             <p class="work-card__kicker">Python · Raspberry Pi</p>
             <h3 class="work-card__title"><a href="projects/voxel-pi.html">VoxelPi</a></h3>
             <p class="work-card__desc">
-              The Comanche VoxelSpace algorithm (height map plus colour map, drawn back to front in
+              The Comanche VoxelSpace algorithm (height map plus colour map, drawn front to back in
               vertical columns) reimplemented in Python and Pygame, tuned to stay playable on a
               Raspberry Pi.
             </p>
@@ -307,7 +307,7 @@
           </div>
         </article>
 
-        <article class="work-card reveal" data-topics="Engines &amp; renderers|Embedded">
+        <article class="work-card work-card--half reveal" data-topics="Engines &amp; renderers|Embedded">
           <div class="work-card__media">
             <img src="assets/img/projects/ghost-engine-classic-2d-game.jpg" width="1600" height="1128" alt="The engine running on a 1.5-inch RGB OLED, individual pixels visible, minimap in the corner" loading="lazy" decoding="async">
             <span class="work-card__year">2021</span>
@@ -326,6 +326,7 @@
               <li class="tag">BSP</li>
               <li class="tag">Raycasting</li>
               <li class="tag">Occlusion buffer</li>
+              <li class="tag">Runs in the browser</li>
             </ul>
             <div class="work-card__foot">
               <span>Grew out of my bachelor thesis</span>
@@ -334,7 +335,7 @@
           </div>
         </article>
 
-        <article class="work-card reveal" data-topics="Engines &amp; renderers">
+        <article class="work-card work-card--half reveal" data-topics="Engines &amp; renderers">
           <div class="work-card__media">
             <img src="assets/img/projects/ghost-engine-3d-light.jpg" width="640" height="360" alt="A lit temple model rendered in the engine, with ImGui panels for light and camera" loading="lazy" decoding="async">
             <video class="work-card__clip" src="assets/img/projects/ghost-engine-3d-light.mp4"
@@ -369,23 +370,19 @@
     </div>
   </section>
 
-  <!-- ==================== CLIENT WORK ==================== -->
+  <!-- ==================== FROM WORK ==================== -->
 
   <section class="section" id="studio">
     <div class="shell">
       <div class="section__head section__head--split reveal">
         <div>
-          <span class="section__index">02 — Client work</span>
+          <span class="section__index">02 — From work</span>
           <h2>Interactive installations, AR and virtual production</h2>
           <p>
             Museum and expo stations, augmented reality on iPads that lock onto physical models, and
             demonstrators where the software drives the LEDs, buttons and buses of the exhibit it
-            sits in. The Unreal Engine pieces further down are things I built to learn a tool
+            sits in. The ones marked as an experiment are things I built to learn a tool
             properly.
-          </p>
-          <p class="clients">
-            <span class="clients__label">Built for</span>
-            <span class="clients__list">German Pavilion, Expo 2025 · BMW Welt · Senckenberg · Continental · Fendt · Rosenberger</span>
           </p>
         </div>
 
@@ -405,11 +402,12 @@
       <div class="filter"
            data-filter="#studio-grid"
            data-filter-label="projects"
+           data-topic-labels="Client work=From work"
            data-topics="Client work|Experiments|AR|Installations|Automotive|Games|Virtual production|Rendering|Hardware &amp; I/O|Unity|Unreal Engine"></div>
 
       <div class="reel-grid" id="studio-grid">
 
-        <article class="reel-card reveal" data-topics="Client work|AR|Installations|Hardware &amp; I/O|Unity">
+        <article class="reel-card reel-card--feature reveal" data-topics="Client work|AR|Installations|Hardware &amp; I/O|Unity">
           <button class="video" type="button" data-video-id="2eatbBkr9Xw" data-video-title="Expo 2025 — AR Cooperative Multiplayer">
             <img src="assets/img/video/2eatbBkr9Xw.jpg" width="960" height="540" alt="Three iPads showing a shared augmented-reality scene on a wooden table" loading="lazy" decoding="async">
             <span class="video__play"><svg aria-hidden="true"><use href="#i-play"></use></svg></span>
@@ -717,18 +715,17 @@
 
     <div class="shell contact__grid">
       <div class="contact__body reveal">
-        <h2>Get in touch</h2>
+        <h2>Questions about a project?</h2>
         <p class="contact__note">
-          Questions about one of the builds, or something you are building yourself? Write me.
+          Write to me, or have a look around: the code is on GitHub, the videos are on YouTube.
         </p>
-        <a class="btn btn--primary" href="mailto:marlontamer@gmail.com">Write me an email</a>
       </div>
 
       <ul class="link-list reveal">
         <li><a href="https://github.com/GhostlyActive" rel="noopener">GitHub<span>@GhostlyActive</span></a></li>
         <li><a href="https://www.youtube.com/@GhostlyActive/videos" rel="noopener">YouTube<span>@GhostlyActive</span></a></li>
-        <li><a href="https://www.linkedin.com/in/marlon-t-831b982a4" rel="noopener">LinkedIn<span>marlon-t</span></a></li>
         <li><a href="mailto:marlontamer@gmail.com">Email<span>marlontamer@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/marlon-t-831b982a4" rel="noopener">LinkedIn<span>marlon-t</span></a></li>
       </ul>
     </div>
   </section>
