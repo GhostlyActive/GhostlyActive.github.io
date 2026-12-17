@@ -52,7 +52,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -104,6 +104,26 @@
         storage, and Wi-Fi/BLE, with a single <code>App</code> interface that every experiment
         implements.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-apps.jpg" width="1720" height="796" alt="Three screens of the device. The launcher with the entries Ghost BASIC, Outer Pixels and Others. Ghost BASIC with a typed program and a small ghost on a blue screen. Outer Pixels with an orange planet and two moons." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The launcher and the two big apps.</figcaption>
+      </figure>
+
+      <p>
+        One frame is 330 KB, and sending it to the panel takes at least 8 ms. So the two cores share
+        the work: while one draws a frame, the other sends the one before it.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-frame-timing.svg" width="860" height="294" alt="Top: a single core draws a frame, then sends it, then draws the next one. It finishes three frames. Bottom: one core draws the next frame while the other sends the previous one. In the same time, four frames are finished." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Two frame buffers that swap after every frame.</figcaption>
+      </figure>
+
       <p>
         Files live under <code>/GHOST</code> on the SD card, or on internal flash when no card is
         present. <code>core::files</code> picks whichever is available at boot and every app shares
@@ -113,7 +133,7 @@
         The bigger apps keep their internals apart from the board: they depend on nothing but a
         drawing surface, and a handful of stubs stand in for it on a PC. So the BASIC interpreter,
         the orbits, the flight model and both renderers build and run on the host in about a
-        second, with test suites of their own that never touch the hardware.
+        second. Their two test suites, 333 checks in all, never touch the hardware.
       </p>
 
       <div class="data-table">
@@ -147,6 +167,18 @@
         console when no keyboard is around. Programs <code>SAVE</code> and <code>LOAD</code> against
         <code>/GHOST/BASIC</code>, and <code>DIRECTORY</code> lists what is there.
       </p>
+      <p>
+        As on the original, the machine is controlled by writing numbers into memory, at the same
+        addresses: border, characters and colours, eight sprites, bitmap graphics, and a sound chip
+        with three voices and a filter.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-basic.jpg" width="1720" height="592" alt="A blue screen with a black border, a white ghost and a small red heart. Labels show the commands: POKE 53280,0 makes the border black. POKE 53281,6 makes the background blue. POKE 53248,X moves the ghost sideways. POKE 1524,83 puts a heart on the screen, and POKE 55796,10 makes it light red." loading="lazy" decoding="async">
+        </div>
+        <figcaption>What POKE does, with the addresses of the C64.</figcaption>
+      </figure>
 
       <h2>Outer Pixels</h2>
       <p>
@@ -155,6 +187,20 @@
         <strong>voxel terrain</strong> you fly through, generated procedurally in the background so
         the transition is seamless rather than a loading screen.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-solar-system.svg" width="860" height="440" alt="The sun Helion in the middle. Around it five planets, four of them with moons, and four comets." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The solar system with the values from the code. Sizes and distances are to scale.</figcaption>
+      </figure>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-approach.jpg" width="1720" height="726" alt="Four pictures of an approach to the planet Brontes. First the planet is a ball, then the sky turns orange, then clouds cover the screen, and after that the view shows green hills and a lake." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The clouds hide the moment in which the two renderers change over.</figcaption>
+      </figure>
       <p>
         There are three ways to fly it. An Xbox pad over BLE is the full experience. Without one,
         holding a finger on the screen steers and acts as the throttle, and lifting it brakes the
@@ -162,6 +208,18 @@
         <code>W</code>/<code>S</code> thrust and brake, <code>A</code> picks the planet under the
         crosshair.
       </p>
+      <p>
+        There is no 3D model of the ground, only a map with 256 × 256 cells, each with a height and a
+        colour. The picture grows from near to far in 104 steps, and whatever would end up below the
+        part that is already drawn is hidden and skipped.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-landscape.jpg" width="1720" height="572" alt="Left: the map from above with the camera, its field of view and three numbered lines at different distances. Right: the picture after 20, 30, 73 and all 104 steps." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The numbered lines on the map belong to the first three pictures.</figcaption>
+      </figure>
 
       <div class="media-block media-block--wide reveal">
         <div class="gallery">
@@ -181,12 +239,20 @@
       </div>
 
       <h2>Everything else</h2>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/pixel-lab-small-apps.jpg" width="1720" height="808" alt="Twelve small screens: Cube 3D, Sand, Maze Ball, Level, Piano, Echo, Music, Sensor Lab, WiFi Scan, BLE Scan, Pad Lab and Disk" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Twelve more apps. The sensor values, songs and networks are examples.</figcaption>
+      </figure>
+
       <p>
         Behind <em>Others</em> in the launcher sits the pile of experiments the board exists for:
         <strong>BLE Scan</strong> (find and pair a Bluetooth keyboard), <strong>Disk</strong>
         (storage info and format), <strong>Cube 3D</strong> (an IMU-driven wireframe),
-        <strong>Sensor Lab</strong> (hardware dashboard), <strong>Echo</strong> (microphone straight
-        to speaker), <strong>Piano</strong> (touch synth), <strong>Sand</strong> (falling sand with
+        <strong>Sensor Lab</strong> (hardware dashboard), <strong>Echo</strong> (records up to eight
+        seconds and plays them back), <strong>Piano</strong> (touch synth), <strong>Sand</strong> (falling sand with
         tilt), <strong>Maze Ball</strong>, <strong>Level</strong> (spirit level),
         <strong>Music</strong> (MP3 from flash and SD), <strong>WiFi Scan</strong>, and
         <strong>Pad Lab</strong> (Xbox controller over BLE, rumble included).
@@ -215,7 +281,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

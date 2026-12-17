@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 328" width="860" height="328" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Cutting off a wall</title>
+<desc id="d">Left: a wall runs past the player. The part outside of the field of view is cut off. Right: without this step, the wall would fill the whole height of the screen.</desc>
+<rect width="860" height="328" rx="8" fill="#131317"/>
+<text x="20" y="32" font-size="14" fill="#eceae6" font-weight="600">Seen from above</text>
+<clipPath id="pa"><rect x="20" y="48" width="400" height="260" rx="6"/></clipPath><g clip-path="url(#pa)">
+<rect x="20" y="48" width="400" height="260" fill="#1c1c22"/>
+<path d="M250 258L-34.77 66.84V40H534.77V66.84z" fill="#ff6a1f" fill-opacity=".09"/>
+<path d="M-34.77 66.84L250 258L534.77 66.84" stroke="#ff6a1f" stroke-width="1.5" fill="none"/>
+<path d="M189.25 300.12L189.25 217.22" stroke="#6d6a66" stroke-width="7" fill="none" stroke-dasharray="7 5"/>
+<path d="M189.25 217.22L189.25 66.84" stroke="#5b9be0" stroke-width="7" fill="none"/>
+</g>
+<rect x="20" y="48" width="400" height="260" fill="none" stroke="#35353f" rx="6"/>
+<circle cx="250" cy="258" r="5" fill="#ffffff"/>
+<text x="262" y="263" font-size="13" fill="#eceae6">player</text>
+<circle cx="189.25" cy="217.22" r="5.5" fill="#ff6a1f"/>
+<text x="177.25" y="222.22" font-size="13" fill="#ff6a1f" text-anchor="end" font-weight="600">new end</text>
+<text x="177.25" y="286.12" font-size="13" fill="#9d9a92" text-anchor="end">cut off</text>
+<text x="177.25" y="86.84" font-size="13" fill="#8fbdf0" text-anchor="end" font-weight="600">wall</text>
+<text x="404" y="76" font-size="13" fill="#9d9a92" text-anchor="end">field of view</text>
+<text x="452" y="32" font-size="14" fill="#eceae6" font-weight="600">Without the cut</text>
+<rect x="452" y="70" width="184" height="184" fill="#29393a" stroke="#35353f"/>
+<rect x="452" y="162" width="184" height="92" fill="#424142"/>
+<path d="M452 70L524.37 147.38L524.37 176.62L452 254z" fill="#6d6a66"/>
+<rect x="452" y="70" width="184" height="184" fill="none" stroke="#35353f"/>
+<text x="656" y="32" font-size="14" fill="#eceae6" font-weight="600">With the cut</text>
+<rect x="656" y="70" width="184" height="184" fill="#29393a" stroke="#35353f"/>
+<rect x="656" y="162" width="184" height="92" fill="#424142"/>
+<path d="M656 93.47L728.37 147.38L728.37 176.62L656 230.53z" fill="#5b9be0"/>
+<rect x="656" y="70" width="184" height="184" fill="none" stroke="#35353f"/>
+<text x="452" y="280" font-size="12.5" fill="#9d9a92">The near end jumps to the</text>
+<text x="452" y="297" font-size="12.5" fill="#9d9a92">full height of the screen.</text>
+<text x="656" y="280" font-size="12.5" fill="#9d9a92">The wall starts with 95 of</text>
+<text x="656" y="297" font-size="12.5" fill="#9d9a92">128 pixels, as it should.</text>
+</svg>

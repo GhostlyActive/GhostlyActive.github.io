@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoxelTerraformer — GhostlyActive</title>
-<meta name="description" content="A voxel engine in C# on raylib with four games on it: a terraforming sandbox, a rocket-defence game, a cave dive and a solar system with planets kilometres across. Blocks, sculpt or marching-cubes smooth, switched mid-play.">
+<meta name="description" content="A voxel engine in C# on raylib with five games on it: a terraforming sandbox, a rocket-defence game, a cave dive, a solar system with planets kilometres across and an instant camera. Blocks, sculpt or marching-cubes smooth, switched mid-play.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0d">
 
@@ -14,8 +14,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ghostlyactive.github.io/projects/voxel-terraformer.html">
 <meta property="og:title" content="VoxelTerraformer — GhostlyActive">
-<meta property="og:description" content="A voxel engine in C# on raylib with four games on it: a terraforming sandbox, a rocket-defence game, a cave dive and a solar system with planets kilometres across. Blocks, sculpt or marching-cubes smooth, switched mid-play.">
-<meta property="og:image" content="https://ghostlyactive.github.io/assets/img/projects/voxel-terraformer-1.jpg">
+<meta property="og:description" content="A voxel engine in C# on raylib with five games on it: a terraforming sandbox, a rocket-defence game, a cave dive, a solar system with planets kilometres across and an instant camera. Blocks, sculpt or marching-cubes smooth, switched mid-play.">
+<meta property="og:image" content="https://ghostlyactive.github.io/assets/img/projects/voxel-terraformer-world.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,7 +52,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -66,7 +66,7 @@
       <p class="project-header__kicker">Own build · 2026</p>
       <h1>VoxelTerraformer</h1>
       <p class="project-header__lede">
-        A voxel engine written in C# on raylib — no game engine underneath — and four games built on
+        A voxel engine written in C# on raylib — no game engine underneath — and five games built on
         it. It started as an experiment in streaming terrain and grew into a playground for one idea:
         one world, several ways of representing and editing it, from whole blocks to smooth, fully
         sculptable ground.
@@ -82,7 +82,7 @@
       <div><dt>Language</dt><dd>C#</dd></div>
       <div><dt>Rendering</dt><dd>raylib</dd></div>
       <div><dt>World</dt><dd>Endless, streamed in around the player</dd></div>
-      <div><dt>Games</dt><dd>Four, on one engine</dd></div>
+      <div><dt>Games</dt><dd>Five, on one engine</dd></div>
       <div><dt>Builds</dt><dd>Windows · macOS · Linux, self-contained</dd></div>
     </dl>
 
@@ -93,13 +93,13 @@
                width="640" height="360"
                autoplay muted loop playsinline preload="metadata"
                aria-label="Voxel terrain in blocks and smooth mode, then a separate scene of planets orbiting a sun"></video>
-        <figcaption>Two of the four games: the terraforming sandbox first, then the Solar System on the same engine.</figcaption>
+        <figcaption>Two of the five games: the terraforming sandbox first, then the Solar System on the same engine.</figcaption>
       </figure>
     </div>
 
     <div class="prose">
 
-      <h2>Four games, one engine</h2>
+      <h2>Five games, one engine</h2>
       <p>
         The engine takes care of the world, terrain generation, chunk streaming, meshing, rendering,
         input, UI and audio. The games are separate projects on top of it, switchable at any time
@@ -108,18 +108,26 @@
 
       <div class="data-table">
         <table>
-          <caption class="visually-hidden">The four games</caption>
+          <caption class="visually-hidden">The five games</caption>
           <thead>
             <tr><th scope="col">Game</th><th scope="col">What you do</th></tr>
           </thead>
           <tbody>
-            <tr><td>Free Walk</td><td>The sandbox. Build, dig, switch between the three voxel modes. Mountains and caves reach 256 blocks in height; there is a jetpack.</td></tr>
-            <tr><td>Rocket Storm</td><td>Survive waves of rockets — standard, cluster, buster and seeker — in smooth mode. Dig cover, shoot them down with the flak, climb the local leaderboard.</td></tr>
-            <tr><td>Solar System</td><td>Planets two to four kilometres across with atmospheres, rings, an asteroid belt and real gravity. Fly in six degrees of freedom and dive into an atmosphere. Two of the cores are molten.</td></tr>
-            <tr><td>Cave Dive</td><td>An underground world in the dark, smooth mode only. A lantern to see by, lamps to leave as markers, crystals to dig out of the walls.</td></tr>
+            <tr><td><img class="thumb" src="../assets/img/projects/voxel-terraformer-free-walk.jpg" width="640" height="400" alt="A wide landscape of blocks with hills, rock towers and deep blue canyons" loading="lazy" decoding="async">Free Walk</td><td>The sandbox. Build, dig, switch between the three voxel modes. The world is 256 blocks high, tunnels run through the rock, and there is a jetpack.</td></tr>
+            <tr><td><img class="thumb" src="../assets/img/projects/voxel-terraformer-rocket-storm.jpg" width="640" height="400" alt="Rockets with trails of smoke fall from the sky, and an explosion lights up a crater" loading="lazy" decoding="async">Rocket Storm</td><td>Survive waves of rockets — standard, cluster, buster and seeker — in smooth mode. Dig cover, shoot them down with the flak, climb the local leaderboard.</td></tr>
+            <tr><td><img class="thumb" src="../assets/img/projects/voxel-terraformer-solar-system.jpg" width="640" height="400" alt="A green planet made of small cubes, with a deep crater that shows the brown core" loading="lazy" decoding="async">Solar System</td><td>Planets two to four kilometres across with atmospheres, rings, an asteroid belt and real gravity. Fly in six degrees of freedom and dive into an atmosphere. Two of the cores are molten.</td></tr>
+            <tr><td><img class="thumb" src="../assets/img/projects/voxel-terraformer-cave-dive.jpg" width="640" height="400" alt="A dark tunnel in the light of a lantern, with two lamps on the floor and a blue crystal" loading="lazy" decoding="async">Cave Dive</td><td>An underground world in the dark, smooth mode only. A lantern to see by, lamps to leave as markers, and crystals hidden in the walls.</td></tr>
+            <tr><td><img class="thumb" src="../assets/img/projects/voxel-terraformer-camera.jpg" width="640" height="400" alt="A tilted photo of a stone arch is held up in front of a tree" loading="lazy" decoding="async">Instant Camera</td><td>Photograph a piece of the world, hold the print up somewhere else and put it down. What it shows becomes real there, at the angle you held it. After the game <em>Viewfinder</em>. Newer than the 0.1.0 build, so for now it has to be built from source.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/voxel-terraformer-instant-camera.jpg" width="1720" height="604" alt="Three steps: a stone arch is photographed, the print is held up at an angle in front of a tree, and the arch stands there, tilted like the print." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Instant Camera: whatever stood behind the print makes way for it.</figcaption>
+      </figure>
 
       <h2>Three modes, one world</h2>
       <p>
@@ -129,19 +137,12 @@
         back and every block is exactly where you left it.
       </p>
 
-      <div class="data-table">
-        <table>
-          <caption class="visually-hidden">Voxel modes</caption>
-          <thead>
-            <tr><th scope="col">Mode</th><th scope="col">Tool</th><th scope="col">Look</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Blocks</td><td>Place and remove whole blocks</td><td>Classic voxel cubes</td></tr>
-            <tr><td>Sculpt</td><td>Sphere brush, 8× finer than a block</td><td>Carved holes and tunnels</td></tr>
-            <tr><td>Smooth</td><td>Same sphere brush</td><td>Rounded terrain via marching cubes</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/voxel-terraformer-modes.jpg" width="1720" height="652" alt="The same wall three times. Blocks: a wall with a window, made of large blocks. Sculpt: a round piece is cut out of the wall, and a ball of small cubes lies in front of it. Smooth: the same wall and the same ball with a rounded surface." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The same place in all three modes. Between the second and the third picture, nothing in the world changes.</figcaption>
+      </figure>
 
       <p>
         The switch itself is visible: the new mode spreads across the terrain as a coloured ring,
@@ -160,19 +161,27 @@
 
       <h2>How it scales</h2>
       <p>
-        The world is divided into chunks 32 blocks wide and up to 256 blocks tall. Chunks that hold
-        nothing but sky or solid rock are skipped outright. Around the player, chunks are generated
+        The world is divided into chunks 32 blocks wide and up to 256 blocks tall. Each one is cut
+        into slabs, and a slab of nothing but sky or solid rock is stored as a single value: at the
+        start, the world takes 205 MB instead of 802. Around the player, chunks are generated
         on worker threads as they come into range, and a chunk is meshed once its neighbours exist,
         so the world grows at the edges without the frame noticing.
       </p>
       <p>
-        Near chunks are split into four sections and rendered in full detail; an edit rebuilds only
-        the sections it touched, and those rebuilds jump the queue so digging never stalls. Chunks
-        further out are merged into 2 m and 4 m sections instead, which keeps the amount of geometry in
-        check as the view distance grows. Rebuilding a chunk mesh is expensive, and marching
+        Near chunks are split into sections 16 rows high and rendered in full detail; an edit rebuilds
+        only the sections it touched, and those rebuilds jump the queue so digging never stalls.
+        Further out, blocks are merged into blocks of 2 m and 4 m instead, which brings the view at the
+        start down from 26.9 to 5.5 million triangles. Rebuilding a chunk mesh is expensive, and marching
         cubes makes it more so — doing that inline would turn every edit into a visible hitch, so all
         of it runs off the render frame and the finished mesh is handed back when it is ready.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/voxel-terraformer-detail.jpg" width="1720" height="792" alt="On the left a round map of the world with the player in the middle and rings at 256 and 768 metres. On the right the same hill three times: with blocks of 1 metre near the player, with blocks of 2 metres further away, and with blocks of 4 metres in the distance." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The further away the terrain is, the larger its blocks are.</figcaption>
+      </figure>
 
       <h2>The architecture is the point</h2>
       <p>
@@ -185,7 +194,7 @@
       <p>
         The engine builds as one library; each game is its own project that references the engine
         and cannot see the other games. A game is a class with a <code>[GameDefinition]</code>
-        attribute, and the launcher finds them by that attribute — adding a fifth means a new folder
+        attribute, and the launcher finds them by that attribute — adding another one means a new folder
         and one derived class. The engine's pure logic is covered by xunit tests that run without a
         window.
       </p>
@@ -204,7 +213,8 @@
             <tr><td>Build distance, brush size</td><td>Mouse wheel, <code>Ctrl</code> + mouse wheel</td></tr>
             <tr><td>Switch voxel mode</td><td><code>V</code></td></tr>
             <tr><td>Flak, full stop</td><td><code>F</code></td></tr>
-            <tr><td>Move the sun, clock speed</td><td><code>Z</code>, <code>U</code></td></tr>
+            <tr><td>Fly freely, record a video</td><td><code>G</code>, <code>K</code></td></tr>
+            <tr><td>Move the sun</td><td><code>Z</code>, <code>U</code></td></tr>
             <tr><td>Tuning menu, debug overlay, pause menu</td><td><code>M</code>, <code>F3</code>, <code>ESC</code></td></tr>
           </tbody>
         </table>
@@ -222,8 +232,8 @@
     <div class="media-block media-block--wide reveal">
       <figure class="figure compare" data-compare>
         <div class="compare__stage">
-          <img src="../assets/img/projects/voxel-terraformer-2.jpg" width="1280" height="720" alt="Smooth mode: two carved spheres rendered as rounded surfaces over softly rolling green terrain" loading="lazy" decoding="async">
-          <img class="compare__over" src="../assets/img/projects/voxel-terraformer-1.jpg" width="1280" height="720" alt="Blocks mode: the same two spheres carved out of green voxel terrain as stepped cubes" loading="lazy" decoding="async">
+          <img src="../assets/img/projects/voxel-terraformer-2.jpg" width="1280" height="720" alt="Smooth mode: a stone wall with a window and a ball in front of it, all with rounded surfaces" loading="lazy" decoding="async">
+          <img class="compare__over" src="../assets/img/projects/voxel-terraformer-1.jpg" width="1280" height="720" alt="Blocks mode: the same wall and the same ball, made of cubes with hard edges" loading="lazy" decoding="async">
           <span class="compare__label compare__label--left" aria-hidden="true">Blocks</span>
           <span class="compare__label compare__label--right" aria-hidden="true">Smooth</span>
           <div class="compare__handle" aria-hidden="true"></div>
@@ -257,7 +267,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

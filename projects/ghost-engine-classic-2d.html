@@ -52,7 +52,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -71,7 +71,8 @@
         The whole pipeline runs on an ATmega2560: 16 MHz, 8 KB of SRAM.
       </p>
       <div class="project-header__actions">
-        <a class="btn btn--primary" href="https://github.com/GhostlyActive/Ghost-Engine-Classic-2D" rel="noopener">View source</a>
+        <a class="btn btn--primary" href="https://ghostlyactive.github.io/Ghost-Engine-Classic-2D/">Run it in your browser</a>
+        <a class="btn" href="https://github.com/GhostlyActive/Ghost-Engine-Classic-2D" rel="noopener">View source</a>
         <a class="btn" href="https://www.youtube.com/watch?v=XWTsxJl02wU" rel="noopener">Watch on YouTube</a>
       </div>
     </header>
@@ -98,6 +99,20 @@
         headroom, but the algorithms are unchanged.
       </blockquote>
 
+      <h2>From a flat map to a room</h2>
+      <p>
+        There are no 3D models in the code. The world is a flat map, like a floor plan, and all walls
+        have the same height. Each of the 128 screen columns therefore shows one wall at most, drawn
+        as a single vertical line: tall when the wall is close, short when it is far away.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-map-to-screen.svg" width="860" height="456" alt="Left: a map from above with the player and six walls marked A to F. Right: the picture the engine draws from this position, with the same walls marked." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The same six walls, on the map and on the screen.</figcaption>
+      </figure>
+
       <h2>The constraint that shapes everything</h2>
       <p>
         8 KB of SRAM does not hold a framebuffer. A 128 × 128 screen at 16 bits per pixel would need
@@ -111,45 +126,34 @@
         written at all.
       </p>
 
-      <div class="diagram">
-<pre>   Map gen (once)         Per frame
-   --------------         -------------------------------------------
-   BSP subdivide    --&gt;   FOV update -&gt; RenderBSP (front-to-back)
-                                              |
-                                              v
-                                          DrawWall -&gt; DrawSegment
-                                                          |
-                                                          v
-                                                     FillSegment
-                                                          |
-                                                          v
-                                              per-column SPI write</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-frame.svg" width="860" height="158" alt="Six steps. Once at the start: cut the map into 64 sectors. In every frame: field of view, walk the tree from near to far, place the wall, fill the columns that are still free, send only what has changed." loading="lazy" decoding="async">
+        </div>
+        <figcaption>From the map to the display.</figcaption>
+      </figure>
 
       <h2>1. Building the map with BSP</h2>
       <p>
-        The world starts as one square. It is split <code>iteration</code> times, alternating
-        vertical and horizontal cuts, with a ratio constraint that prevents skinny sectors. The
-        leaves of the resulting binary tree are the playable rooms.
+        The world starts as one square. It is split <code>iteration</code> times, always through the
+        middle, with a ratio constraint that prevents skinny sectors. The leaves of the resulting
+        binary tree are the sectors of the map.
       </p>
 
-      <div class="diagram">
-<pre>   iter 0          iter 1            iter 2
-
-  +--------+      +----+----+       +---+--+----+
-  |        |      |    |    |       |   |  |    |
-  |        |  -&gt;  |    |    |  -&gt;   +---+--+----+
-  |        |      |    |    |       |     |    |
-  |        |      |    |    |       |     +-+--+
-  +--------+      +----+----+       +-----+-+--+</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-bsp-cuts.svg" width="860" height="368" alt="Five stages of the map with 1, 2, 4, 8 and 64 sectors. Below each stage is the matching binary tree." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Every cut becomes a node of the tree, with the two halves as its children.</figcaption>
+      </figure>
 
       <p>
         Six iterations give <strong>64 leaves</strong>. Each leaf is a 13-byte <code>Container</code>
         whose derived geometry (centre, edges) comes from <code>constexpr</code> member functions
         rather than stored fields, so it is recomputed on demand at zero storage cost. A tree node
-        totals 17 bytes. Sectors are then randomly flagged as walls, with the spawn sector forced
-        empty so every wall sits in front of the player at start.
+        totals 17 bytes. About one in five sectors then becomes a wall in a random colour, so the map
+        looks different after every restart. A layout that would lock the player in is thrown away
+        and drawn again.
       </p>
 
       <h2>2. Front-to-back traversal</h2>
@@ -159,21 +163,12 @@
         the engine never z-sorts and never overdraws.
       </p>
 
-      <div class="diagram">
-<pre>                BSP tree                       Map (top-down)
-
-                   *                           +-----+-----+
-                  / \                          |     |     |
-                 /   \                         |  L  |  R  |
-                L     R                        |     |     |
-               / \   / \                       +--*--+-----+
-              a   b c   d                         player
-
-   Player is on the left side of the root split, so:
-       RenderBSP(L)  -- drawn first into xBuffer
-       RenderBSP(R)  -- drawn second, but already occluded
-   Recursing into L picks the nearer of {a, b} first by the same rule.</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-bsp-order.svg" width="860" height="470" alt="Left: the 64 sectors numbered in the order they are visited, starting with the player's half of the map. Right: the picture after sector 4, 17 and 33, and the finished picture." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The thick line is the first cut. Wall 21 stands behind wall 17, finds all of its columns taken and is not drawn at all.</figcaption>
+      </figure>
 
       <p>
         The split axis at each inner node is recovered from the children's geometry: same X column
@@ -187,20 +182,12 @@
         transform and a three-plane clip before anything is drawn.
       </p>
 
-      <div class="diagram">
-<pre>   wall in world :   A *-------------* B
-                                              ^ forward
-   in camera space:                            |
-                              outside left  /  |  inside
-                                          /    |
-                              A *--------/-----* B
-                                       A'
-
-   A is outside the left FOV plane.
-   Linearly interpolate A onto the plane -&gt; A'.
-   A' has the correct depth at the FOV boundary,
-   so the wall does not "stretch into the middle".</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-clipping.svg" width="860" height="328" alt="Left, seen from above: a wall runs past the player, and the part outside of the field of view is cut off. Right, on the screen: without the cut, the near end of the wall jumps to the full height of the screen. With the cut, it has the right height." loading="lazy" decoding="async">
+        </div>
+        <figcaption>A wall that runs past the player, calculated with the formulas of the engine.</figcaption>
+      </figure>
 
       <div class="data-table">
         <table>
@@ -248,25 +235,28 @@
       </div>
 
       <p>
-        <code>xBuffer</code> is the occlusion list that makes front-to-back rendering pay off:
+        <code>xBuffer</code> is the occlusion list that makes front-to-back rendering pay off. The
+        first wall that reaches a column paints it and sets the flag. Every wall after that is
+        farther away, finds the flag set and skips the column.
       </p>
-
-      <div class="diagram">
-<pre>   one screen column over time:
-
-        wall A (closer)          wall B (farther)
-        ---------------          ----------------
-        FillSegment runs         FillSegment runs
-        xBuffer[x] is false  -&gt;  xBuffer[x] is true
-        paints column            skip column
-        sets xBuffer[x] = true   (already painted by A)</pre>
-      </div>
 
       <p>
         <code>yBuffer</code> and <code>colorBuffer</code> then enable the delta redraw. Columns whose
         height <em>and</em> colour match the previous frame send zero pixels. Only the differing
         strips at the top and bottom of a shrinking wall — or a single full-column repaint on a
         colour change — ever reach the bus.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/classic-2d-changed-pixels.svg" width="860" height="340" alt="Two pictures in a row and the pixels that were sent to get from the first to the second: 3,316 of 16,384." loading="lazy" decoding="async">
+        </div>
+        <figcaption>A step through a view with many walls. On average, turning sends about 1,000 pixels per frame and walking about 140.</figcaption>
+      </figure>
+
+      <p>
+        A full frame would take 33 ms on the bus alone. This way, the BSP renderer reaches about 25
+        to 60 frames per second, depending on the view.
       </p>
       <p>
         Line height is perspective-correct: <code>line_height = WALL_PROJ_SCALE / depth</code>.
@@ -300,6 +290,40 @@
         <li><strong>Minimap</strong> — a 32 × 32 top-down view of the BSP map top-right: walls in their real colour, a white dot for the player, a yellow line for the view direction.</li>
       </ul>
 
+      <h2>Where the 8 KB go</h2>
+      <div class="data-table">
+        <table>
+          <caption class="visually-hidden">Use of the 8,192 bytes of RAM while the BSP renderer runs</caption>
+          <thead>
+            <tr><th scope="col">Used for</th><th scope="col">Bytes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BSP tree, 127 nodes</td><td>2,413</td></tr>
+            <tr><td>List of the 64 sectors</td><td>1,090</td></tr>
+            <tr><td>Map of the raycaster, 24 × 24 cells</td><td>576</td></tr>
+            <tr><td>Column buffers</td><td>640</td></tr>
+            <tr><td>Arduino core, libraries and the rest</td><td>about 540</td></tr>
+            <tr><td>Free for the stack</td><td>about 2,930</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A seventh round of cuts would need more than 9 KB in total, so 64 sectors are the limit on
+        this board.
+      </p>
+
+      <h2>The whole board in a browser tab</h2>
+      <p>
+        The <a href="https://ghostlyactive.github.io/Ghost-Engine-Classic-2D/">simulator</a> runs the
+        compiled firmware on an emulated Arduino Mega. It is the same program that runs on the board,
+        and every clock cycle is counted, including the transfer to the display. So the frame rate it
+        shows is the one the hardware reaches.
+      </p>
+      <figure class="figure drawing">
+        <img src="../assets/img/projects/ghost-engine-classic-2d-simulator.jpg" width="1600" height="1255" alt="The simulator page: the emulated display with its buttons on the left, the frame rate and the time per frame on the right" loading="lazy" decoding="async">
+        <figcaption>The simulator, with the time the board spends on each part of a frame.</figcaption>
+      </figure>
+
       <h2>The game on top</h2>
       <p>
         Boot opens a two-entry menu. <strong>PLAY</strong> generates a BSP world with randomly
@@ -317,22 +341,22 @@
     </div>
 
     <div class="media-block media-block--wide reveal">
-      <div class="gallery">
+      <div class="gallery gallery--four">
         <figure class="figure">
-          <img src="../assets/img/projects/ghost-engine-classic-2d-scene.jpg" width="810" height="760" alt="A rendered scene from the engine showing coloured walls receding in perspective" loading="lazy" decoding="async">
-          <figcaption>A generated BSP world, walls coloured per sector.</figcaption>
+          <img src="../assets/img/projects/ghost-engine-classic-2d-scene.jpg" width="810" height="760" alt="The raycaster on the OLED: blue and red walls on a black background" loading="lazy" decoding="async">
+          <figcaption>The raycaster on the OLED.</figcaption>
         </figure>
         <figure class="figure">
-          <img src="../assets/img/projects/ghost-engine-classic-2d-walls.jpg" width="704" height="830" alt="Close-up of wall rendering showing the per-column line heights" loading="lazy" decoding="async">
-          <figcaption>Wall rendering: every column is one perspective-divided line height.</figcaption>
+          <img src="../assets/img/projects/ghost-engine-classic-2d-walls.jpg" width="704" height="830" alt="A sketch of three walls on the display, each with two vertical edges" loading="lazy" decoding="async">
+          <figcaption>A sketch of three walls. Between its two edges, the height of a wall follows the perspective.</figcaption>
         </figure>
         <figure class="figure">
-          <img src="../assets/img/projects/ghost-engine-classic-2d-editor.jpg" width="800" height="810" alt="The 24 by 24 grid map editor running on the OLED" loading="lazy" decoding="async">
-          <figcaption>The map editor behind the RAYCAST mode.</figcaption>
+          <img src="../assets/img/projects/ghost-engine-classic-2d-editor.jpg" width="800" height="810" alt="The original map editor on the OLED: a grid with coloured cells and a crosshair" loading="lazy" decoding="async">
+          <figcaption>The map editor of the original version. Today it has 24 × 24 cells.</figcaption>
         </figure>
         <figure class="figure">
-          <img src="../assets/img/projects/ghost-engine-classic-2d-final.jpg" width="810" height="760" alt="The finished game running on the OLED module" loading="lazy" decoding="async">
-          <figcaption>The finished build, with sky and floor strips enabled.</figcaption>
+          <img src="../assets/img/projects/ghost-engine-classic-2d-final.jpg" width="810" height="760" alt="The original game on the OLED: a hand, a health display and a compass in front of coloured walls" loading="lazy" decoding="async">
+          <figcaption>The game from the thesis, with a hand, health and a compass.</figcaption>
         </figure>
       </div>
     </div>
@@ -370,7 +394,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

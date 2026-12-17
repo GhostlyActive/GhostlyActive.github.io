@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 456" width="860" height="456" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Wiring</title>
+<desc id="d">The 9 volt supply feeds the Arduino at VIN and the solenoid. The other end of the solenoid goes to the collector of the TIP120, its emitter to GND. Pin D9 drives the base through a 1 kiloohm resistor. The diode 1N5408 lies across the solenoid with its ring towards 9 volts. The capacitor lies between 9 volts and GND. The button connects D2 to GND. The display is connected to 5V, GND, D13, D11, D10, D7 and D8.</desc>
+<rect width="860" height="456" rx="8" fill="#131317"/>
+<g transform="translate(0 -44)">
+<path d="M74 84H600" stroke="#d9534a" stroke-width="3" fill="none"/>
+<path d="M74 456H600" stroke="#8b8f94" stroke-width="3" fill="none"/>
+<text x="90" y="72" font-size="14" fill="#d9534a" font-weight="600">9 V</text>
+<text x="90" y="480" font-size="14" fill="#eceae6" font-weight="600">GND</text>
+<path d="M74 84V216" stroke="#d9534a" stroke-width="2.5" fill="none"/>
+<path d="M74 456V324" stroke="#8b8f94" stroke-width="2.5" fill="none"/>
+<rect x="28" y="216" width="92" height="108" fill="#1c1c22" stroke="#8b8f94" stroke-width="1.5" rx="4"/>
+<text x="74" y="266" font-size="15" fill="#eceae6" text-anchor="middle" font-weight="600">9 V</text>
+<text x="74" y="285" font-size="13" fill="#9d9a92" text-anchor="middle">supply</text>
+<text x="74" y="236" font-size="17" fill="#d9534a" text-anchor="middle" font-weight="700">+</text>
+<text x="74" y="316" font-size="17" fill="#eceae6" text-anchor="middle" font-weight="700">−</text>
+<circle cx="178" cy="84" r="4" fill="#d9534a"/>
+<circle cx="178" cy="456" r="4" fill="#8b8f94"/>
+<path d="M178 84V258" stroke="#d9534a" stroke-width="2" fill="none"/>
+<path d="M178 274V456" stroke="#8b8f94" stroke-width="2" fill="none"/>
+<rect x="159" y="258" width="38" height="5" fill="#c6cdd6"/>
+<rect x="159" y="269" width="38" height="5" fill="#c6cdd6"/>
+<text x="151" y="254" font-size="15" fill="#d9534a" text-anchor="middle" font-weight="700">+</text>
+<text x="206" y="264" font-size="13" fill="#eceae6">470 to</text>
+<text x="206" y="281" font-size="13" fill="#eceae6">1000 µF</text>
+<circle cx="330" cy="84" r="4" fill="#d9534a"/>
+<path d="M330 84V138" stroke="#d9534a" stroke-width="2" fill="none"/>
+<circle cx="330" cy="118" r="4" fill="#d9534a"/>
+<path d="M330 118H412V168" stroke="#d9534a" stroke-width="2" fill="none"/>
+<path d="M330 138a11 11 0 0 1 0 20a11 11 0 0 1 0 20a11 11 0 0 1 0 20a11 11 0 0 1 0 20" stroke="#c98a4b" stroke-width="3" fill="none"/>
+<path d="M330 218V268" stroke="#eceae6" stroke-width="2" fill="none"/>
+<rect x="306" y="134" width="9" height="88" fill="#c6cdd6" rx="2"/>
+<text x="296" y="183" font-size="14" fill="#eceae6" text-anchor="end" font-weight="600">Solenoid</text>
+<path d="M400 168H424" stroke="#eceae6" stroke-width="3" fill="none"/>
+<path d="M412 169l-12 20h24z" fill="#eceae6"/>
+<path d="M412 189V236H330" stroke="#eceae6" stroke-width="2" fill="none"/>
+<circle cx="330" cy="236" r="4" fill="#eceae6"/>
+<text x="432" y="176" font-size="14" fill="#eceae6" font-weight="600">1N5408</text>
+<text x="432" y="194" font-size="12" fill="#9d9a92">ring towards 9 V</text>
+<circle cx="336" cy="300" r="30" fill="#1c1c22" stroke="#8b8f94" stroke-width="1.5"/>
+<path d="M346 284V316" stroke="#eceae6" stroke-width="4" fill="none"/>
+<path d="M330 262V279L346 292" stroke="#eceae6" stroke-width="2" fill="none"/>
+<path d="M346 308L330 321V456" stroke="#eceae6" stroke-width="2" fill="none"/>
+<circle cx="330" cy="456" r="4" fill="#8b8f94"/>
+<path d="M331 320l11 -3l-6 -8z" fill="#eceae6"/>
+<text x="296" y="305" font-size="14" fill="#eceae6" text-anchor="end" font-weight="600">TIP120</text>
+<text x="322" y="266" font-size="12" fill="#9d9a92" text-anchor="end">C</text>
+<text x="322" y="344" font-size="12" fill="#9d9a92" text-anchor="end">E</text>
+<text x="372" y="293" font-size="12" fill="#9d9a92">B</text>
+<path d="M346 300H412" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<rect x="412" y="290" width="50" height="20" fill="#1c1c22" stroke="#eceae6" stroke-width="2" rx="2"/>
+<path d="M462 300H540" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<text x="437" y="282" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">1 kΩ</text>
+<rect x="540" y="126" width="150" height="286" fill="#12303f" stroke="#3f7191" stroke-width="1.5" rx="6"/>
+<text x="615" y="262" font-size="15" fill="#eceae6" text-anchor="middle" font-weight="600">Arduino</text>
+<text x="615" y="281" font-size="15" fill="#eceae6" text-anchor="middle" font-weight="600">Uno</text>
+<circle cx="600" cy="84" r="4" fill="#d9534a"/>
+<path d="M600 84V126" stroke="#d9534a" stroke-width="2" fill="none"/>
+<text x="600" y="143" font-size="12" fill="#9d9a92" text-anchor="middle">VIN</text>
+<path d="M600 412V456" stroke="#8b8f94" stroke-width="2" fill="none"/>
+<circle cx="600" cy="456" r="4" fill="#8b8f94"/>
+<text x="600" y="404" font-size="12" fill="#9d9a92" text-anchor="middle">GND</text>
+<text x="548" y="304" font-size="12" fill="#eceae6">D9</text>
+<text x="548" y="370" font-size="12" fill="#eceae6">D2</text>
+<path d="M540 366H496V386" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<circle cx="496" cy="386" r="4" fill="#eceae6"/>
+<circle cx="496" cy="424" r="4" fill="#eceae6"/>
+<path d="M496 424V456" stroke="#8b8f94" stroke-width="2" fill="none"/>
+<circle cx="496" cy="456" r="4" fill="#8b8f94"/>
+<path d="M484 388V422" stroke="#eceae6" stroke-width="3" fill="none"/>
+<path d="M484 405H472" stroke="#eceae6" stroke-width="2" fill="none"/>
+<path d="M472 396V414" stroke="#eceae6" stroke-width="3" fill="none"/>
+<text x="462" y="402" font-size="13" fill="#eceae6" text-anchor="end">Button behind</text>
+<text x="462" y="419" font-size="13" fill="#eceae6" text-anchor="end">the plunger</text>
+<rect x="760" y="126" width="72" height="286" fill="#1c1c22" stroke="#8b8f94" stroke-width="1.5" rx="6"/>
+<text x="796" y="116" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Display</text>
+<path d="M690 160H760" stroke="#e0913f" stroke-width="2" fill="none"/>
+<text x="683" y="164" font-size="12" fill="#eceae6" text-anchor="end">5V</text>
+<text x="768" y="164" font-size="12" fill="#eceae6">VCC</text>
+<path d="M690 197H760" stroke="#8b8f94" stroke-width="2" fill="none"/>
+<text x="683" y="201" font-size="12" fill="#eceae6" text-anchor="end">GND</text>
+<text x="768" y="201" font-size="12" fill="#eceae6">GND</text>
+<path d="M690 234H760" stroke="#5b9be0" stroke-width="2" fill="none"/>
+<text x="683" y="238" font-size="12" fill="#eceae6" text-anchor="end">D13</text>
+<text x="768" y="238" font-size="12" fill="#eceae6">CLK</text>
+<path d="M690 271H760" stroke="#5b9be0" stroke-width="2" fill="none"/>
+<text x="683" y="275" font-size="12" fill="#eceae6" text-anchor="end">D11</text>
+<text x="768" y="275" font-size="12" fill="#eceae6">DIN</text>
+<path d="M690 308H760" stroke="#5b9be0" stroke-width="2" fill="none"/>
+<text x="683" y="312" font-size="12" fill="#eceae6" text-anchor="end">D10</text>
+<text x="768" y="312" font-size="12" fill="#eceae6">CS</text>
+<path d="M690 345H760" stroke="#5b9be0" stroke-width="2" fill="none"/>
+<text x="683" y="349" font-size="12" fill="#eceae6" text-anchor="end">D7</text>
+<text x="768" y="349" font-size="12" fill="#eceae6">DC</text>
+<path d="M690 382H760" stroke="#5b9be0" stroke-width="2" fill="none"/>
+<text x="683" y="386" font-size="12" fill="#eceae6" text-anchor="end">D8</text>
+<text x="768" y="386" font-size="12" fill="#eceae6">RST</text>
+</g>
+</svg>

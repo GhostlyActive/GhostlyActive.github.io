@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 316" width="860" height="316" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">One plunger, two jobs</title>
+<desc id="d">Left: a finger pushes the plunger into the box, the plunger presses a button, the Arduino reads it and shows the letter on the display. Right: the Arduino sends current through the coil around the plunger, and the magnet pulls the plunger in.</desc>
+<rect width="860" height="316" rx="8" fill="#131317"/>
+<text x="28" y="38" font-size="15" fill="#eceae6" font-weight="600">You tap: the plunger is the key</text>
+<text x="442" y="38" font-size="15" fill="#eceae6" font-weight="600">It answers: the same plunger moves by itself</text>
+<rect x="28" y="56" width="390" height="232" fill="#1c1c22" rx="6"/>
+<rect x="146" y="74" width="258" height="196" fill="none" stroke="#a8845a" stroke-width="5" rx="6"/>
+<text x="392" y="262" font-size="13" fill="#9d9a92" text-anchor="end">box</text>
+<path d="M103 163l5 -26l5 26l5 -26l5 26l5 -26l5 26l5 -26l5 26" stroke="#8b8f94" stroke-width="1.6" fill="none"/>
+<rect x="94" y="141" width="166" height="18" fill="#c6cdd6" rx="2"/>
+<rect x="92" y="128" width="7" height="44" fill="#c6cdd6" rx="2"/>
+<rect x="160" y="119" width="92" height="18" fill="#1c1c22" stroke="#c98a4b" stroke-width="1.5" rx="2"/>
+<path d="M168 120.5v15M177.5 120.5v15M187 120.5v15M196.5 120.5v15M206 120.5v15M215.5 120.5v15M225 120.5v15M234.5 120.5v15M244 120.5v15" stroke="#c98a4b" stroke-width="3" fill="none"/>
+<rect x="160" y="163" width="92" height="18" fill="#1c1c22" stroke="#c98a4b" stroke-width="1.5" rx="2"/>
+<path d="M168 164.5v15M177.5 164.5v15M187 164.5v15M196.5 164.5v15M206 164.5v15M215.5 164.5v15M225 164.5v15M234.5 164.5v15M244 164.5v15" stroke="#c98a4b" stroke-width="3" fill="none"/>
+<text x="206" y="202" font-size="13" fill="#9d9a92" text-anchor="middle">coil</text>
+<rect x="260" y="144" width="7" height="12" fill="#d9534a" rx="1"/>
+<rect x="267" y="136" width="16" height="28" fill="#3a4450" rx="2"/>
+<text x="274" y="202" font-size="13" fill="#9d9a92" text-anchor="middle">button</text>
+<rect x="320" y="133" width="68" height="34" fill="#1f3a4d" stroke="#3f7191" rx="4"/>
+<text x="354" y="155" font-size="13" fill="#eceae6" text-anchor="middle">Arduino</text>
+<rect x="336" y="84" width="36" height="36" fill="#000" stroke="#35353f"/>
+<text x="354" y="109" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">K</text>
+<path d="M354 133V126" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M354 122l-4.8 8h9.6z" fill="#ff6a1f"/>
+<path d="M283 150H314" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M319 150l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<path d="M44 150H80" stroke="#ff6a1f" stroke-width="5" fill="none"/>
+<path d="M89 150l-14 -8.4v16.8z" fill="#ff6a1f"/>
+<text x="42" y="100" font-size="13" fill="#eceae6">pushed in by</text>
+<text x="42" y="116" font-size="13" fill="#eceae6">your finger</text>
+<rect x="442" y="56" width="390" height="232" fill="#1c1c22" rx="6"/>
+<rect x="560" y="74" width="258" height="196" fill="none" stroke="#a8845a" stroke-width="5" rx="6"/>
+<text x="806" y="262" font-size="13" fill="#9d9a92" text-anchor="end">box</text>
+<path d="M517 163l5 -26l5 26l5 -26l5 26l5 -26l5 26l5 -26l5 26" stroke="#8b8f94" stroke-width="1.6" fill="none"/>
+<rect x="508" y="141" width="166" height="18" fill="#c6cdd6" rx="2"/>
+<rect x="506" y="128" width="7" height="44" fill="#c6cdd6" rx="2"/>
+<rect x="569" y="113" width="102" height="74" fill="#ff6a1f" rx="8" fill-opacity="0.14"/>
+<rect x="574" y="119" width="92" height="18" fill="#1c1c22" stroke="#ff6a1f" stroke-width="1.5" rx="2"/>
+<path d="M582 120.5v15M591.5 120.5v15M601 120.5v15M610.5 120.5v15M620 120.5v15M629.5 120.5v15M639 120.5v15M648.5 120.5v15M658 120.5v15" stroke="#ff6a1f" stroke-width="3" fill="none"/>
+<rect x="574" y="163" width="92" height="18" fill="#1c1c22" stroke="#ff6a1f" stroke-width="1.5" rx="2"/>
+<path d="M582 164.5v15M591.5 164.5v15M601 164.5v15M610.5 164.5v15M620 164.5v15M629.5 164.5v15M639 164.5v15M648.5 164.5v15M658 164.5v15" stroke="#ff6a1f" stroke-width="3" fill="none"/>
+<text x="620" y="202" font-size="13" fill="#ff6a1f" text-anchor="middle">coil</text>
+<rect x="674" y="144" width="7" height="12" fill="#8b8f94" rx="1"/>
+<rect x="681" y="136" width="16" height="28" fill="#3a4450" rx="2"/>
+<text x="688" y="202" font-size="13" fill="#9d9a92" text-anchor="middle">button</text>
+<rect x="734" y="133" width="68" height="34" fill="#1f3a4d" stroke="#3f7191" rx="4"/>
+<text x="768" y="155" font-size="13" fill="#eceae6" text-anchor="middle">Arduino</text>
+<rect x="750" y="84" width="36" height="36" fill="#000" stroke="#35353f"/>
+<text x="768" y="109" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">K</text>
+<path d="M768 133V126" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M768 122l-4.8 8h9.6z" fill="#ff6a1f"/>
+<path d="M697 150H734" stroke="#8b8f94" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<path d="M768 167V230H620V212" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M620 208l-4.8 8h9.6z" fill="#ff6a1f"/>
+<text x="700" y="249" font-size="13" fill="#ff6a1f" text-anchor="middle">current</text>
+<path d="M458 150H494" stroke="#ff6a1f" stroke-width="5" fill="none"/>
+<path d="M503 150l-14 -8.4v16.8z" fill="#ff6a1f"/>
+<text x="456" y="100" font-size="13" fill="#eceae6">pulled in by</text>
+<text x="456" y="116" font-size="13" fill="#eceae6">the magnet</text>
+</svg>

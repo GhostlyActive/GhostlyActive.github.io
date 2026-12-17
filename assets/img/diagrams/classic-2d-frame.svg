@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 158" width="860" height="158" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">One frame</title>
+<desc id="d">Six steps from the map to the display. The first one happens once, the other five in every frame.</desc>
+<rect width="860" height="158" rx="8" fill="#131317"/>
+<rect x="20" y="62" width="124" height="74" fill="#1c1c22" stroke="#ff6a1f" stroke-width="1.2" rx="6"/>
+<text x="82" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Cut the map</text>
+<text x="82" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">64 sectors</text>
+<text x="82" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">in a tree</text>
+<path d="M149 99.0H150.2" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M155.2 99l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<rect x="159.2" y="62" width="124" height="74" fill="#1c1c22" stroke="#35353f" stroke-width="1.2" rx="6"/>
+<text x="221.2" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Field of view</text>
+<text x="221.2" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">where the player</text>
+<text x="221.2" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">is looking</text>
+<path d="M288.2 99.0H289.4" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M294.4 99l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<rect x="298.4" y="62" width="124" height="74" fill="#1c1c22" stroke="#35353f" stroke-width="1.2" rx="6"/>
+<text x="360.4" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Walk the tree</text>
+<text x="360.4" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">near walls</text>
+<text x="360.4" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">come first</text>
+<path d="M427.4 99.0H428.6" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M433.6 99l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<rect x="437.6" y="62" width="124" height="74" fill="#1c1c22" stroke="#35353f" stroke-width="1.2" rx="6"/>
+<text x="499.6" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Place the wall</text>
+<text x="499.6" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">cut it off at</text>
+<text x="499.6" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">the border</text>
+<path d="M566.6 99.0H567.8" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M572.8 99l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<rect x="576.8" y="62" width="124" height="74" fill="#1c1c22" stroke="#35353f" stroke-width="1.2" rx="6"/>
+<text x="638.8" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Fill columns</text>
+<text x="638.8" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">skip the ones</text>
+<text x="638.8" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">already taken</text>
+<path d="M705.8 99.0H707" stroke="#ff6a1f" stroke-width="2" fill="none"/>
+<path d="M712 99l-8 -4.8v9.6z" fill="#ff6a1f"/>
+<rect x="716" y="62" width="124" height="74" fill="#1c1c22" stroke="#35353f" stroke-width="1.2" rx="6"/>
+<text x="778" y="87" font-size="14" fill="#eceae6" text-anchor="middle" font-weight="600">Send</text>
+<text x="778" y="107" font-size="12" fill="#9d9a92" text-anchor="middle">only what</text>
+<text x="778" y="122" font-size="12" fill="#9d9a92" text-anchor="middle">has changed</text>
+<text x="20" y="32" font-size="13" fill="#ff6a1f" font-weight="600">Once at the start</text>
+<path d="M20 44H144" stroke="#ff6a1f" stroke-width="1.5" fill="none"/>
+<text x="159.2" y="32" font-size="13" fill="#eceae6" font-weight="600">Every frame</text>
+<path d="M159.2 44H840" stroke="#35353f" stroke-width="1.5" fill="none"/>
+</svg>

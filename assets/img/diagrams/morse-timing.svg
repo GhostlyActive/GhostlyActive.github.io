@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" width="860" height="392" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">From taps to letters</title>
+<desc id="d">Top: the message OK tapped by hand. Three long presses give O. After a pause of more than 600 milliseconds, a long, a short and a long press give K. A pause of more than 7 seconds ends the message. Bottom: the answer with the same dots and dashes at a steady pace.</desc>
+<rect width="860" height="392" rx="8" fill="#131317"/>
+<text x="28" y="38" font-size="15" fill="#eceae6" font-weight="600">Your taps</text>
+<path d="M28 142H832" stroke="#35353f" stroke-width="1.5" fill="none"/>
+<rect x="28" y="112" width="62.71" height="30" fill="#ff6a1f" rx="2"/>
+<text x="59.36" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="118.05" y="112" width="69.14" height="30" fill="#ff6a1f" rx="2"/>
+<text x="152.62" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="211.31" y="112" width="57.89" height="30" fill="#ff6a1f" rx="2"/>
+<text x="240.26" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="413.92" y="112" width="65.93" height="30" fill="#ff6a1f" rx="2"/>
+<text x="446.88" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="510.4" y="112" width="19.3" height="30" fill="#ff6a1f" rx="2"/>
+<text x="520.05" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dot</text>
+<rect x="555.42" y="112" width="61.1" height="30" fill="#ff6a1f" rx="2"/>
+<text x="585.98" y="161" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<path d="M28 104v-7H269.2v7" stroke="#9d9a92" stroke-width="1.2" fill="none"/>
+<text x="148.6" y="88" font-size="24" fill="#eceae6" text-anchor="middle" font-weight="700">O</text>
+<path d="M413.92 104v-7H616.53v7" stroke="#9d9a92" stroke-width="1.2" fill="none"/>
+<text x="515.22" y="88" font-size="24" fill="#eceae6" text-anchor="middle" font-weight="700">K</text>
+<path d="M272.2 128H410.92" stroke="#ff6a1f" stroke-width="1.5" fill="none"/>
+<path d="M272.2 128l7 -4.2v8.4z" fill="#ff6a1f"/>
+<path d="M410.92 128l-7 -4.2v8.4z" fill="#ff6a1f"/>
+<text x="341.56" y="102" font-size="12" fill="#eceae6" text-anchor="middle">pause over 600 ms:</text>
+<text x="341.56" y="117" font-size="12" fill="#eceae6" text-anchor="middle">letter finished</text>
+<path d="M622.53 128H816" stroke="#ff6a1f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M824 128l-7 -4.2v8.4z" fill="#ff6a1f"/>
+<text x="724.26" y="102" font-size="12" fill="#eceae6" text-anchor="middle">pause over 7 s:</text>
+<text x="724.26" y="117" font-size="12" fill="#eceae6" text-anchor="middle">message finished</text>
+<text x="28" y="210" font-size="15" fill="#eceae6" font-weight="600">The answer</text>
+<path d="M28 314H832" stroke="#35353f" stroke-width="1.5" fill="none"/>
+<rect x="28" y="284" width="96.48" height="30" fill="#5b9be0" rx="2"/>
+<text x="76.24" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="156.64" y="284" width="96.48" height="30" fill="#5b9be0" rx="2"/>
+<text x="204.88" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="285.28" y="284" width="96.48" height="30" fill="#5b9be0" rx="2"/>
+<text x="333.52" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="512.49" y="284" width="96.48" height="30" fill="#5b9be0" rx="2"/>
+<text x="560.73" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<rect x="641.13" y="284" width="32.16" height="30" fill="#5b9be0" rx="2"/>
+<text x="657.21" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dot</text>
+<rect x="705.45" y="284" width="96.48" height="30" fill="#5b9be0" rx="2"/>
+<text x="753.69" y="333" font-size="12" fill="#9d9a92" text-anchor="middle">dash</text>
+<path d="M28 276v-7H381.76v7" stroke="#9d9a92" stroke-width="1.2" fill="none"/>
+<text x="204.88" y="260" font-size="24" fill="#eceae6" text-anchor="middle" font-weight="700">O</text>
+<path d="M512.49 276v-7H801.93v7" stroke="#9d9a92" stroke-width="1.2" fill="none"/>
+<text x="657.21" y="260" font-size="24" fill="#eceae6" text-anchor="middle" font-weight="700">K</text>
+<path d="M28 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="28" y="372" font-size="12" fill="#9d9a92">0 s</text>
+<path d="M188.8 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="188.8" y="372" font-size="12" fill="#9d9a92" text-anchor="middle">1 s</text>
+<path d="M349.6 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="349.6" y="372" font-size="12" fill="#9d9a92" text-anchor="middle">2 s</text>
+<path d="M510.4 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="510.4" y="372" font-size="12" fill="#9d9a92" text-anchor="middle">3 s</text>
+<path d="M671.2 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="671.2" y="372" font-size="12" fill="#9d9a92" text-anchor="middle">4 s</text>
+<path d="M832 350v6" stroke="#9d9a92" stroke-width="1" fill="none"/>
+<text x="832" y="372" font-size="12" fill="#9d9a92" text-anchor="end">5 s</text>
+<path d="M28 350H832" stroke="#9d9a92" stroke-width="1" fill="none"/>
+</svg>

@@ -48,7 +48,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -74,7 +74,7 @@
       <div><dt>Language</dt><dd>Python</dd></div>
       <div><dt>Rendering</dt><dd>Pygame</dd></div>
       <div><dt>Target</dt><dd>Raspberry Pi</dd></div>
-      <div><dt>Input</dt><dd>Gamepad and mouse</dd></div>
+      <div><dt>Input</dt><dd>Keyboard, mouse and gamepad</dd></div>
       <div><dt>Technique</dt><dd>VoxelSpace column rendering</dd></div>
     </dl>
 
@@ -85,7 +85,7 @@
                width="600" height="338"
                autoplay muted loop playsinline preload="metadata"
                aria-label="Flying over VoxelSpace terrain rendered from height and colour maps"></video>
-        <figcaption>Flying over the terrain. Every frame is drawn as vertical columns, back to front.</figcaption>
+        <figcaption>Flying over the terrain. Every frame is drawn as vertical columns, front to back.</figcaption>
       </figure>
     </div>
 
@@ -99,12 +99,28 @@
         step samples a horizontal line across the maps. Each sample becomes one vertical line on
         screen, its height set by the height map and its colour taken from the colour map.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/voxel-pi-maps.jpg" width="1720" height="956" alt="On the left two square maps of the same area: a gray height map and a colour map with a river and mountains. A white dot marks the camera, and a triangle its field of view. On the right the finished picture: a river that runs between meadows towards distant mountains." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Two pictures are all it takes. This landscape was made for the drawing, and the program drew the picture.</figcaption>
+      </figure>
       <p>
-        Drawing back to front, with nearer columns painted over farther ones, produces correct
-        occlusion for free. That is the whole trick, and it is why the technique ran at speed on 1992
-        hardware without a floating-point unit, and why it maps neatly onto a Raspberry Pi three
-        decades later.
+        Drawing goes front to back, and for every screen column the engine remembers how high the
+        picture already reaches. A sample that would end up lower is hidden behind a hill and is
+        skipped, so nothing has to be sorted and nothing is painted over. That is the whole trick,
+        and it is why the technique ran at speed on 1992 hardware without a floating-point unit, and
+        why it maps neatly onto a Raspberry Pi three decades later.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/voxel-pi-front-to-back.jpg" width="1720" height="496" alt="The same picture at four distances. First the near end of a river and a slope, then more of both, and at last the distant mountains, drawn with fine stripes." loading="lazy" decoding="async">
+        </div>
+        <figcaption>One frame, growing from front to back. Far away, only every third column is drawn.</figcaption>
+      </figure>
+
       <p>
         The Python and Pygame implementation here is my own; the algorithm follows
         <a href="https://github.com/s-macke/VoxelSpace" rel="noopener">s-macke's VoxelSpace</a>
@@ -117,7 +133,8 @@
         at. The work here is less about the algorithm, which is short, and more about how much
         detail can be traded away before it stops looking right: sampling step size, render distance
         and column width are all adjustable, and the graphics settings exist so the same code can be
-        dialled between a desktop and a Pi.
+        dialled between a desktop and a Pi. At the high setting a frame takes about 115,000 looks at
+        the maps, at the low one about 43,000.
       </p>
 
       <p>
@@ -152,7 +169,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

@@ -52,7 +52,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -104,16 +104,24 @@
         that same plunger down, which is how the device answers. One moving part, two roles.
       </p>
 
-      <div class="diagram">
-<pre>   hand ──► plunger ──► button ──► Uno ──► OLED   (live decode)
-               ▲                    │
-               └────── coil ◄───────┘           (replay)</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/morse-plunger.svg" width="860" height="316" alt="Left: a finger pushes the plunger into the box. The plunger presses a button, and the Arduino shows the letter on the display. Right: the Arduino sends current through the coil around the plunger, and the magnet pulls the plunger in." loading="lazy" decoding="async">
+        </div>
+        <figcaption>One plunger, two jobs. While it answers, the button is ignored, or the telegraph would keep answering itself.</figcaption>
+      </figure>
 
       <p>
         The OLED decodes as you key: the current letter large in the middle, its Morse code small
         underneath, and the sentence growing along the bottom.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/morse-display.svg" width="860" height="344" alt="The display with three labels. The large L at the top is the letter being tapped. Below it is its Morse code. At the bottom is the message so far, HEL." loading="lazy" decoding="async">
+        </div>
+        <figcaption>In the middle of the word HELLO.</figcaption>
+      </figure>
 
       <h2>Four states</h2>
       <div class="data-table">
@@ -138,6 +146,13 @@
         in <code>include/config.h</code>, including <code>kUnitMs</code>, the replay speed, where
         higher values simply give the plunger more time to return between taps.
       </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/morse-timing.svg" width="860" height="392" alt="Top: the message OK tapped by hand, with pauses of more than 600 milliseconds between the letters and more than 7 seconds at the end. Bottom: the answer with the same dots and dashes at a steady pace." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Your taps do not have to be even. The answer always comes at a steady pace, 200 ms for a dot and 600 ms for a dash.</figcaption>
+      </figure>
       <p>
         The serial monitor mirrors the whole session, including which letters are still reachable
         from the symbols keyed so far:
@@ -183,18 +198,12 @@
         darlington switching the low side:
       </p>
 
-      <div class="diagram">
-<pre>  9 V+ ──┬─────────────────────────► VIN  (Arduino)
-         │
-         ├──► solenoid (+)
-         │       solenoid (−) ──┬──► collector (TIP120)
-         │                      │
-         └──[1N5408, cathode]───┘    (diode points back to 9 V+)
-
-  D9 ──[1 kΩ]──► base (TIP120)
-
-  9 V− ── GND ──► emitter, Arduino GND     ← one common ground, mandatory</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/morse-wiring.svg" width="860" height="456" alt="Circuit diagram. The 9 V supply feeds the Arduino at VIN and the solenoid. The TIP120 connects the other end of the solenoid to GND and is controlled by D9 through a 1 kΩ resistor. The diode lies across the solenoid, the capacitor between 9 V and GND. The button connects D2 to GND." loading="lazy" decoding="async">
+        </div>
+        <figcaption>The whole circuit. Supply, Arduino and transistor share one ground.</figcaption>
+      </figure>
 
       <p>
         Two components in there are not optional. The <strong>1N5408 flyback diode</strong> catches
@@ -264,7 +273,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

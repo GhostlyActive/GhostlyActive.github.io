@@ -48,7 +48,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -63,7 +63,7 @@
       <h1>Ghost Station</h1>
       <p class="project-header__lede">
         A game console built on an Arduino that plays classic games from swappable cartridges, the
-        way consoles used to. Colour display, sound, arcade buttons — and a real cartridge slot,
+        way consoles used to. It has a colour display, arcade buttons and a real cartridge slot,
         because the games are not baked into the firmware.
       </p>
       <div class="project-header__actions">
@@ -101,21 +101,16 @@
       </p>
       <p>
         So a cartridge is just a microSD card holding one file. Build the game in the Arduino editor,
-        rename the resulting <code>.hex</code> to <code>FIRMWARE.BIN</code>, drop it on the card. Push
-        the card in, restart, and the console flashes itself and boots the new game.
+        convert the resulting <code>.hex</code> into a binary called <code>FIRMWARE.BIN</code>, drop it
+        on the card. Push the card in, restart, and the console flashes itself and boots the new game.
       </p>
 
-      <div class="diagram">
-<pre>   SD card (cartridge)          Console
-   -------------------          -----------------------------------
-   FIRMWARE.BIN          --►    avr_boot reads it over SPI
-                                       |
-                                       v
-                                writes it into flash
-                                       |
-                                       v
-                                intro plays, game boots</pre>
-      </div>
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/station-changing-games.jpg" width="1720" height="564" alt="Four steps. 1: a card with a game is put into the card slot. 2: after a reset, the bootloader in the Arduino starts first, while the old game is still in the memory. 3: the new game is copied from the card into the Arduino. 4: the display shows the intro with the name Ghost Station." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Without a card in the slot, the last game simply starts again.</figcaption>
+      </figure>
 
       <p>
         Getting there needs an ISP programmer and a second Arduino to burn the bootloader in the
@@ -131,18 +126,18 @@
 
       <h2>Where it stands</h2>
       <p>
-        Working: the cartridge system, the intro, and a handful of games. Still open: more games,
-        polishing the existing ones, and reworking the hardware case. The version in the photos is
+        Working: the cartridge system, the intro, and two games: Flappy Bird and a small raycaster.
+        Still open: more games, polishing the existing ones, and reworking the hardware case. The version in the photos is
         a bare board with arcade buttons, which works but is not the enclosure it deserves.
       </p>
 
     </div>
 
     <div class="media-block media-block--wide reveal">
-      <div class="gallery">
+      <div class="gallery gallery--four">
         <figure class="figure">
           <img src="../assets/img/projects/ghost-station-almost-finished.jpg" width="900" height="1200" alt="The assembled board: OLED module, Arduino Nano, SD card reader and five yellow arcade buttons" loading="lazy" decoding="async">
-          <figcaption>The board: OLED, Nano, SD reader, speaker and arcade buttons.</figcaption>
+          <figcaption>The board: OLED, Arduino Nano, card reader and buttons.</figcaption>
         </figure>
         <figure class="figure">
           <video src="../assets/img/projects/ghost-station-intro.mp4"
@@ -174,7 +169,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 

@@ -52,7 +52,7 @@
     </a>
     <ul class="site-nav__links">
       <li><a href="../index.html#builds">Builds</a></li>
-      <li><a href="../index.html#studio"><span class="label-long">Client work</span><span class="label-short">Work</span></a></li>
+      <li><a href="../index.html#studio"><span class="label-long">From work</span><span class="label-short">Work</span></a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -117,6 +117,22 @@
         <li>GUI system built on Dear ImGui</li>
       </ul>
 
+      <h2>From corners to light</h2>
+      <p>
+        Every frame goes through the same steps. The vertex shader moves the corners of all triangles
+        onto the screen with three matrices. The depth buffer makes sure that only the closest
+        triangle counts. The pixel shader then looks up the marble in the texture and adds the light:
+        a basic part from all sides, and a part that depends on how directly a surface faces the
+        light.
+      </p>
+
+      <figure class="figure drawing">
+        <div class="drawing__scroll">
+          <img src="../assets/img/diagrams/engine-3d-steps.jpg" width="1720" height="636" alt="The same temple in four steps. 1: only the lines between the corners. 2: a gray picture in which near parts are bright and distant ones are dark. 3: the temple with a marble texture. 4: the finished temple, with a bright front and dark sides." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Shown with a simplified temple and calculated with the formulas of the engine.</figcaption>
+      </figure>
+
       <h2>Resizing is where it breaks</h2>
       <p>
         One item on that list is harder than it reads. DirectX refuses to resize a swap chain
@@ -142,7 +158,7 @@
     </div>
 
     <div class="media-block media-block--wide reveal">
-      <div class="gallery">
+      <div class="gallery gallery--two">
         <figure class="figure">
           <video src="../assets/img/projects/ghost-engine-3d-guidemo.mp4"
                  poster="../assets/img/projects/ghost-engine-3d-guidemo.jpg"
@@ -164,8 +180,8 @@
           <figcaption>Texture sampling on a cube.</figcaption>
         </figure>
         <figure class="figure">
-          <img src="../assets/img/projects/ghost-engine-3d-pyramid-lit.jpg" width="991" height="690" alt="A lit pyramid primitive rendered by the engine" loading="lazy" decoding="async">
-          <figcaption>Lighting on a primitive, with the depth buffer doing its job.</figcaption>
+          <img src="../assets/img/projects/ghost-engine-3d-pyramid-lit.jpg" width="991" height="690" alt="A pyramid with a different colour at each corner" loading="lazy" decoding="async">
+          <figcaption>How it began: a pyramid with a different colour at each corner.</figcaption>
         </figure>
       </div>
     </div>
@@ -190,7 +206,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>© 2026 GhostlyActive · Marlon</span>
-    <span><a href="../index.html">Back to the portfolio</a></span>
+    <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>
 
