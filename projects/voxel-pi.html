@@ -59,11 +59,11 @@
 
     <header class="project-header">
       <a class="back-link" href="../index.html#builds">← All builds</a>
-      <p class="project-header__kicker">Own build · 2023</p>
+      <p class="project-header__kicker"><span class="nowrap">Own build</span>&nbsp;· <span class="nowrap">2023</span></p>
       <h1>VoxelPi</h1>
       <p class="project-header__lede">
-        An open-source reimplementation of the VoxelSpace engine — the terrain renderer behind
-        <em>Comanche</em> (1992) — in Python and Pygame, tuned to stay playable on a Raspberry Pi.
+        An open-source reimplementation of the VoxelSpace engine&nbsp;— the terrain renderer behind
+        <em>Comanche</em> (1992)&nbsp;— in Python and Pygame, tuned to stay playable on a Raspberry&nbsp;Pi.
       </p>
       <div class="project-header__actions">
         <a class="btn btn--primary" href="https://github.com/GhostlyActive/VoxelPi" rel="noopener">View source</a>
@@ -74,8 +74,8 @@
       <div><dt>Language</dt><dd>Python</dd></div>
       <div><dt>Rendering</dt><dd>Pygame</dd></div>
       <div><dt>Target</dt><dd>Raspberry Pi</dd></div>
-      <div><dt>Input</dt><dd>Keyboard, mouse and gamepad</dd></div>
-      <div><dt>Technique</dt><dd>VoxelSpace column rendering</dd></div>
+      <div><dt>Input</dt><dd>Keyboard, mouse and&nbsp;gamepad</dd></div>
+      <div><dt>Technique</dt><dd>VoxelSpace column&nbsp;rendering</dd></div>
     </dl>
 
     <div class="media-block reveal">
@@ -85,7 +85,7 @@
                width="600" height="338"
                autoplay muted loop playsinline preload="metadata"
                aria-label="Flying over VoxelSpace terrain rendered from height and colour maps"></video>
-        <figcaption>Flying over the terrain. Every frame is drawn as vertical columns, front to back.</figcaption>
+        <figcaption>Flying over the terrain. Every frame is drawn as vertical columns, front to&nbsp;back.</figcaption>
       </figure>
     </div>
 
@@ -93,38 +93,38 @@
 
       <h2>How VoxelSpace works</h2>
       <p>
-        There is no 3D geometry in this renderer at all — no triangles, no mesh, no z-buffer. The
+        There is no 3D geometry in this renderer at all&nbsp;— no triangles, no mesh, no z-buffer. The
         world is two bitmaps of the same size: a <strong>height map</strong> and a <strong>colour
         map</strong>. To draw a frame, the engine walks outward from the camera in steps, and at each
         step samples a horizontal line across the maps. Each sample becomes one vertical line on
-        screen, its height set by the height map and its colour taken from the colour map.
+        screen, its height set by the height map and its colour taken from the colour&nbsp;map.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/voxel-pi-maps.jpg" width="1720" height="956" alt="On the left two square maps of the same area: a gray height map and a colour map with a river and mountains. A white dot marks the camera, and a triangle its field of view. On the right the finished picture: a river that runs between meadows towards distant mountains." loading="lazy" decoding="async">
         </div>
-        <figcaption>Two pictures are all it takes. This landscape was made for the drawing, and the program drew the picture.</figcaption>
+        <figcaption>Two pictures are all it takes. This landscape was made for the drawing, and the program drew the&nbsp;picture.</figcaption>
       </figure>
       <p>
         Drawing goes front to back, and for every screen column the engine remembers how high the
         picture already reaches. A sample that would end up lower is hidden behind a hill and is
         skipped, so nothing has to be sorted and nothing is painted over. That is the whole trick,
         and it is why the technique ran at speed on 1992 hardware without a floating-point unit, and
-        why it maps neatly onto a Raspberry Pi three decades later.
+        why it maps neatly onto a Raspberry Pi three decades&nbsp;later.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/voxel-pi-front-to-back.jpg" width="1720" height="496" alt="The same picture at four distances. First the near end of a river and a slope, then more of both, and at last the distant mountains, drawn with fine stripes." loading="lazy" decoding="async">
         </div>
-        <figcaption>One frame, growing from front to back. Far away, only every third column is drawn.</figcaption>
+        <figcaption>One frame, growing from front to back. Far away, only every third column is&nbsp;drawn.</figcaption>
       </figure>
 
       <p>
         The Python and Pygame implementation here is my own; the algorithm follows
         <a href="https://github.com/s-macke/VoxelSpace" rel="noopener">s-macke's VoxelSpace</a>
-        write-up, which reconstructs the original renderer.
+        write-up, which reconstructs the original&nbsp;renderer.
       </p>
 
       <h2>Making Python keep up</h2>
@@ -134,13 +134,12 @@
         detail can be traded away before it stops looking right: sampling step size, render distance
         and column width are all adjustable, and the graphics settings exist so the same code can be
         dialled between a desktop and a Pi. At the high setting a frame takes about 115,000 looks at
-        the maps, at the low one about 43,000.
+        the maps, at the low one about&nbsp;43,000.
       </p>
 
       <p>
         Gamepad and mouse control are in. What is still open is a UI for the graphics settings and
-        actual game elements on top of the renderer — it is a renderer with a camera, not a game
-        yet.
+        actual game elements on top of the renderer&nbsp;— it is a renderer with a camera, not a game&nbsp;yet.
       </p>
 
     </div>
@@ -153,14 +152,14 @@
                  width="500" height="280"
                  muted loop playsinline preload="none" controls
                  aria-label="Different graphics settings compared side by side"></video>
-          <figcaption>The same scene at different quality settings.</figcaption>
+          <figcaption>The same scene at different quality&nbsp;settings.</figcaption>
         </figure>
       </div>
     </div>
 
     <nav class="pager reveal" aria-label="More projects">
       <a href="ghost-morse-telegraph.html"><span>← Previous</span><strong>Ghost Morse Telegraph</strong></a>
-      <a href="ghost-station.html"><span>Next →</span><strong>Ghost Station</strong></a>
+      <a href="ghost-station.html"><span>Next&nbsp;→</span><strong>Ghost Station</strong></a>
     </nav>
 
   </div>
@@ -168,7 +167,7 @@
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>© 2026 GhostlyActive · Marlon</span>
+    <span>© 2026 GhostlyActive&nbsp;· Marlon</span>
     <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>

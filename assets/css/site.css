@@ -637,6 +637,7 @@
 }
 
 .work-card--feature .work-card__desc {
+  max-width: 74ch;
   font-size: var(--step-0);
 }
 
@@ -782,6 +783,7 @@
 
 .work-card__more {
   color: var(--accent);
+  white-space: nowrap;
 }
 
 /* ---------- Reel grid (work) ---------- */

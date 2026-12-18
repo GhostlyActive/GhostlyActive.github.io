@@ -63,13 +63,13 @@
 
     <header class="project-header">
       <a class="back-link" href="../index.html#builds">← All builds</a>
-      <p class="project-header__kicker">Own build · 2026</p>
+      <p class="project-header__kicker"><span class="nowrap">Own build</span>&nbsp;· <span class="nowrap">2026</span></p>
       <h1>Ghost Pixel Lab</h1>
       <p class="project-header__lede">
-        A pocket computer on a 1.8-inch AMOLED panel. It boots into a touch launcher holding two
-        headline apps: a Commodore 64 you program in BASIC, and an Outer-Wilds-style space sim
+        A pocket computer on a <span class="nowrap">1.8-inch</span> AMOLED panel. It boots into a touch launcher holding two
+        headline apps: a Commodore&nbsp;64 you program in BASIC, and an Outer-Wilds-style space sim
         that lands you on procedural voxel terrain. A dozen smaller hardware experiments sit
-        alongside them.
+        alongside&nbsp;them.
       </p>
       <div class="project-header__actions">
         <a class="btn btn--primary" href="https://github.com/GhostlyActive/Ghost-Pixel-Lab" rel="noopener">View source</a>
@@ -78,9 +78,9 @@
     </header>
 
     <dl class="specs reveal">
-      <div><dt>MCU</dt><dd>ESP32-S3R8 · 240 MHz · 8 MB PSRAM</dd></div>
-      <div><dt>Display</dt><dd>SH8601 AMOLED · 368 × 448 · QSPI</dd></div>
-      <div><dt>Language</dt><dd>Modern C++</dd></div>
+      <div><dt>MCU</dt><dd><span class="nowrap">ESP32-S3R8</span>&nbsp;· 240&nbsp;MHz&nbsp;· 8&nbsp;MB&nbsp;PSRAM</dd></div>
+      <div><dt>Display</dt><dd>SH8601 AMOLED&nbsp;· 368&nbsp;×&nbsp;448&nbsp;· QSPI</dd></div>
+      <div><dt>Language</dt><dd>Modern <span class="nowrap">C++</span></dd></div>
       <div><dt>Toolchain</dt><dd>PlatformIO</dd></div>
     </dl>
 
@@ -91,7 +91,7 @@
                width="400" height="224"
                autoplay muted loop playsinline preload="metadata"
                aria-label="Flying the ship between orbiting planets in Outer Pixels"></video>
-        <figcaption>Outer Pixels: flying between orbiting bodies. Everything is drawn by hand — there is no 3D engine on the board.</figcaption>
+        <figcaption>Outer Pixels: flying between orbiting bodies. Everything is drawn by hand&nbsp;— there is no 3D engine on the&nbsp;board.</figcaption>
       </figure>
     </div>
 
@@ -101,7 +101,7 @@
       <p>
         Before any of the apps existed there had to be something to run them on. The engine layer
         provides a touch launcher, a double-buffered DMA renderer, a sound mixer with MP3 playback,
-        storage, and Wi-Fi/BLE, with a single <code>App</code> interface that every experiment
+        storage, and <span class="nowrap">Wi-Fi</span>/BLE, with a single <code>App</code> interface that every experiment
         implements.
       </p>
 
@@ -109,116 +109,114 @@
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-apps.jpg" width="1720" height="796" alt="Three screens of the device. The launcher with the entries Ghost BASIC, Outer Pixels and Others. Ghost BASIC with a typed program and a small ghost on a blue screen. Outer Pixels with an orange planet and two moons." loading="lazy" decoding="async">
         </div>
-        <figcaption>The launcher and the two big apps.</figcaption>
+        <figcaption>The launcher and the two big&nbsp;apps.</figcaption>
       </figure>
 
       <p>
-        One frame is 330 KB, and sending it to the panel takes at least 8 ms. So the two cores share
-        the work: while one draws a frame, the other sends the one before it.
+        One frame is 330&nbsp;KB, and sending it to the panel takes at least 8&nbsp;ms. So the two cores share
+        the work: while one draws a frame, the other sends the one before&nbsp;it.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-frame-timing.svg" width="860" height="294" alt="Top: a single core draws a frame, then sends it, then draws the next one. It finishes three frames. Bottom: one core draws the next frame while the other sends the previous one. In the same time, four frames are finished." loading="lazy" decoding="async">
         </div>
-        <figcaption>Two frame buffers that swap after every frame.</figcaption>
+        <figcaption>Two frame buffers that swap after every&nbsp;frame.</figcaption>
       </figure>
 
       <p>
         Files live under <code>/GHOST</code> on the SD card, or on internal flash when no card is
         present. <code>core::files</code> picks whichever is available at boot and every app shares
-        the same layout, so an app never needs to know which one it got.
+        the same layout, so an app never needs to know which one it&nbsp;got.
       </p>
       <p>
         The bigger apps keep their internals apart from the board: they depend on nothing but a
         drawing surface, and a handful of stubs stand in for it on a PC. So the BASIC interpreter,
         the orbits, the flight model and both renderers build and run on the host in about a
-        second. Their two test suites, 333 checks in all, never touch the hardware.
+        second. Their two test suites, 333 checks in all, never touch the&nbsp;hardware.
       </p>
 
       <div class="data-table">
         <table>
-          <caption class="visually-hidden">Hardware on the Waveshare ESP32-S3-Touch-AMOLED-1.8 board</caption>
+          <caption class="visually-hidden">Hardware on the Waveshare <span class="nowrap">ESP32-S3</span>-Touch-AMOLED-1.8 board</caption>
           <thead>
             <tr><th scope="col">Part</th><th scope="col">Role</th></tr>
           </thead>
           <tbody>
-            <tr><td>ESP32-S3R8</td><td>240 MHz, 8 MB octal PSRAM, 16 MB flash, Wi-Fi 4 + BLE 5</td></tr>
-            <tr><td>SH8601</td><td>1.8" AMOLED, 368 × 448, QSPI</td></tr>
+            <tr><td><span class="nowrap">ESP32-S3R8</span></td><td>240&nbsp;MHz, 8&nbsp;MB octal PSRAM, 16&nbsp;MB flash, <span class="nowrap">Wi-Fi</span>&nbsp;4&nbsp;+ BLE&nbsp;5</td></tr>
+            <tr><td>SH8601</td><td>1.8" AMOLED, 368&nbsp;×&nbsp;448, QSPI</td></tr>
             <tr><td>FT3168</td><td>Capacitive touch</td></tr>
-            <tr><td>QMI8658</td><td>6-axis IMU, gyroscope and accelerometer</td></tr>
+            <tr><td>QMI8658</td><td><span class="nowrap">6-axis</span> IMU, gyroscope and accelerometer</td></tr>
             <tr><td>ES8311</td><td>Mono audio codec, speaker and MEMS microphone</td></tr>
             <tr><td>AXP2101</td><td>Power management, LiPo charging, battery telemetry</td></tr>
             <tr><td>PCF85063</td><td>Real-time clock with backup-battery pads</td></tr>
-            <tr><td>TCA9554</td><td>8-bit I/O expander driving the LCD and touch resets</td></tr>
+            <tr><td>TCA9554</td><td><span class="nowrap">8-bit</span> <span class="nowrap">I/O</span> expander driving the LCD and touch resets</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Ghost BASIC</h2>
       <p>
-        A Commodore 64 in spirit, not an emulator. A 40 × 25 PETSCII screen with its own hand-drawn
-        8 × 8 font, the authentic screen editor — cursor up to an old line, change it, press RETURN
-        and it is re-entered — and a BASIC V2-flavoured interpreter, down to the original error
-        messages.
+        A Commodore&nbsp;64 in spirit, not an emulator. A 40&nbsp;×&nbsp;25 PETSCII screen with its own hand-drawn
+        8&nbsp;×&nbsp;8 font, the authentic screen editor&nbsp;— cursor up to an old line, change it, press RETURN
+        and it is re-entered&nbsp;— and a BASIC V2-flavoured interpreter, down to the original error&nbsp;messages.
       </p>
       <p>
         You type on a Bluetooth-LE keyboard paired through the BLE Scan app, or on the USB serial
         console when no keyboard is around. Programs <code>SAVE</code> and <code>LOAD</code> against
-        <code>/GHOST/BASIC</code>, and <code>DIRECTORY</code> lists what is there.
+        <code>/GHOST/BASIC</code>, and <code>DIRECTORY</code> lists what is&nbsp;there.
       </p>
       <p>
         As on the original, the machine is controlled by writing numbers into memory, at the same
         addresses: border, characters and colours, eight sprites, bitmap graphics, and a sound chip
-        with three voices and a filter.
+        with three voices and a&nbsp;filter.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-basic.jpg" width="1720" height="592" alt="A blue screen with a black border, a white ghost and a small red heart. Labels show the commands: POKE 53280,0 makes the border black. POKE 53281,6 makes the background blue. POKE 53248,X moves the ghost sideways. POKE 1524,83 puts a heart on the screen, and POKE 55796,10 makes it light red." loading="lazy" decoding="async">
         </div>
-        <figcaption>What POKE does, with the addresses of the C64.</figcaption>
+        <figcaption>What POKE does, with the addresses of the&nbsp;C64.</figcaption>
       </figure>
 
       <h2>Outer Pixels</h2>
       <p>
-        The headline app, and the one in the video above: a 6-DOF ship flown between orbiting
+        The headline app, and the one in the video above: a <span class="nowrap">6-DOF</span> ship flown between orbiting
         planets. Drop low enough and the renderer switches from the space view to a Comanche-style
         <strong>voxel terrain</strong> you fly through, generated procedurally in the background so
-        the transition is seamless rather than a loading screen.
+        the transition is seamless rather than a loading&nbsp;screen.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-solar-system.svg" width="860" height="440" alt="The sun Helion in the middle. Around it five planets, four of them with moons, and four comets." loading="lazy" decoding="async">
         </div>
-        <figcaption>The solar system with the values from the code. Sizes and distances are to scale.</figcaption>
+        <figcaption>The solar system with the values from the code. Sizes and distances are to&nbsp;scale.</figcaption>
       </figure>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-approach.jpg" width="1720" height="726" alt="Four pictures of an approach to the planet Brontes. First the planet is a ball, then the sky turns orange, then clouds cover the screen, and after that the view shows green hills and a lake." loading="lazy" decoding="async">
         </div>
-        <figcaption>The clouds hide the moment in which the two renderers change over.</figcaption>
+        <figcaption>The clouds hide the moment in which the two renderers change&nbsp;over.</figcaption>
       </figure>
       <p>
         There are three ways to fly it. An Xbox pad over BLE is the full experience. Without one,
         holding a finger on the screen steers and acts as the throttle, and lifting it brakes the
         ship to a stop. A keyboard works too: arrows steer, <code>Q</code>/<code>E</code> roll,
-        <code>W</code>/<code>S</code> thrust and brake, <code>A</code> picks the planet under the
-        crosshair.
+        <code>W</code>/<code>S</code> thrust and brake, <code>A</code> picks the planet under the&nbsp;crosshair.
       </p>
       <p>
-        There is no 3D model of the ground, only a map with 256 × 256 cells, each with a height and a
+        There is no 3D model of the ground, only a map with 256&nbsp;×&nbsp;256 cells, each with a height and a
         colour. The picture grows from near to far in 104 steps, and whatever would end up below the
-        part that is already drawn is hidden and skipped.
+        part that is already drawn is hidden and&nbsp;skipped.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-landscape.jpg" width="1720" height="572" alt="Left: the map from above with the camera, its field of view and three numbered lines at different distances. Right: the picture after 20, 30, 73 and all 104 steps." loading="lazy" decoding="async">
         </div>
-        <figcaption>The numbered lines on the map belong to the first three pictures.</figcaption>
+        <figcaption>The numbered lines on the map belong to the first three&nbsp;pictures.</figcaption>
       </figure>
 
       <div class="media-block media-block--wide reveal">
@@ -229,11 +227,11 @@
                    width="400" height="224"
                    muted loop playsinline preload="none" controls
                    aria-label="Flying low over procedurally generated voxel terrain"></video>
-            <figcaption>Dropping to the surface: the space renderer hands over to the voxel terrain renderer.</figcaption>
+            <figcaption>Dropping to the surface: the space renderer hands over to the voxel terrain&nbsp;renderer.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/img/projects/ghost-pixel-lab-surface.jpg" width="800" height="945" alt="The AMOLED panel showing the voxel surface renderer in flight" loading="lazy" decoding="async">
-            <figcaption>The panel photographed directly — 368 × 448 pixels of AMOLED, no filter.</figcaption>
+            <figcaption>The panel photographed directly&nbsp;— 368&nbsp;×&nbsp;448 pixels of AMOLED, no&nbsp;filter.</figcaption>
           </figure>
         </div>
       </div>
@@ -244,7 +242,7 @@
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/pixel-lab-small-apps.jpg" width="1720" height="808" alt="Twelve small screens: Cube 3D, Sand, Maze Ball, Level, Piano, Echo, Music, Sensor Lab, WiFi Scan, BLE Scan, Pad Lab and Disk" loading="lazy" decoding="async">
         </div>
-        <figcaption>Twelve more apps. The sensor values, songs and networks are examples.</figcaption>
+        <figcaption>Twelve more apps. The sensor values, songs and networks are&nbsp;examples.</figcaption>
       </figure>
 
       <p>
@@ -255,7 +253,7 @@
         seconds and plays them back), <strong>Piano</strong> (touch synth), <strong>Sand</strong> (falling sand with
         tilt), <strong>Maze Ball</strong>, <strong>Level</strong> (spirit level),
         <strong>Music</strong> (MP3 from flash and SD), <strong>WiFi Scan</strong>, and
-        <strong>Pad Lab</strong> (Xbox controller over BLE, rumble included).
+        <strong>Pad Lab</strong> (Xbox controller over BLE, rumble&nbsp;included).
       </p>
 
     </div>
@@ -266,13 +264,13 @@
         <img src="../assets/img/video/ePTqaHAo_ig.jpg" width="960" height="540" alt="Outer Pixels running on the handheld AMOLED board" loading="lazy" decoding="async">
         <span class="video__play"><svg aria-hidden="true"><use href="#i-play"></use></svg></span>
         <span class="video__duration">1:10</span>
-        <span class="visually-hidden">Play video: Outer Pixels — Pocket Space Game</span>
+        <span class="visually-hidden">Play video: Outer Pixels&nbsp;— Pocket Space Game</span>
       </button>
     </div>
 
     <nav class="pager reveal" aria-label="More projects">
-      <a href="ghost-engine-3d.html"><span>← Previous</span><strong>Ghost Engine 3D</strong></a>
-      <a href="voxel-terraformer.html"><span>Next →</span><strong>VoxelTerraformer</strong></a>
+      <a href="ghost-engine-3d.html"><span>← Previous</span><strong>Ghost Engine&nbsp;3D</strong></a>
+      <a href="voxel-terraformer.html"><span>Next&nbsp;→</span><strong>VoxelTerraformer</strong></a>
     </nav>
 
   </div>
@@ -280,7 +278,7 @@
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>© 2026 GhostlyActive · Marlon</span>
+    <span>© 2026 GhostlyActive&nbsp;· Marlon</span>
     <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>

@@ -63,12 +63,12 @@
 
     <header class="project-header">
       <a class="back-link" href="../index.html#builds">← All builds</a>
-      <p class="project-header__kicker">Own build · 2026</p>
+      <p class="project-header__kicker"><span class="nowrap">Own build</span>&nbsp;· <span class="nowrap">2026</span></p>
       <h1>Ghost Morse Telegraph</h1>
       <p class="project-header__lede">
         A Morse telegraph built around a single solenoid that works in both directions. Pressed by
         hand, the plunger keys a message into an Arduino Uno. After seven seconds of silence, the
-        coil fires and the same plunger taps the message back out, as if moved by a ghost's hand.
+        coil fires and the same plunger taps the message back out, as if moved by a ghost's&nbsp;hand.
       </p>
       <div class="project-header__actions">
         <a class="btn btn--primary" href="https://github.com/GhostlyActive/Ghost-Morse-Telegraph" rel="noopener">View source</a>
@@ -78,10 +78,10 @@
 
     <dl class="specs reveal">
       <div><dt>MCU</dt><dd>Arduino Uno</dd></div>
-      <div><dt>Display</dt><dd>SSD1351 OLED · 128 × 128 · hardware SPI</dd></div>
-      <div><dt>Actuator</dt><dd>Solenoid via TIP120 darlington</dd></div>
-      <div><dt>Language</dt><dd>C++ · PlatformIO</dd></div>
-      <div><dt>Supply</dt><dd>Single 9 V rail</dd></div>
+      <div><dt>Display</dt><dd>SSD1351 OLED&nbsp;· 128&nbsp;×&nbsp;128&nbsp;· hardware&nbsp;SPI</dd></div>
+      <div><dt>Actuator</dt><dd>Solenoid via TIP120&nbsp;darlington</dd></div>
+      <div><dt>Language</dt><dd><span class="nowrap">C++</span>&nbsp;· PlatformIO</dd></div>
+      <div><dt>Supply</dt><dd>Single 9&nbsp;V&nbsp;rail</dd></div>
     </dl>
 
     <div class="media-block reveal">
@@ -91,7 +91,7 @@
                width="400" height="224"
                autoplay muted loop playsinline preload="metadata"
                aria-label="The telegraph keying a message and replaying it on the solenoid"></video>
-        <figcaption>Keying by hand, then the reply: the same plunger, driven by its own coil.</figcaption>
+        <figcaption>Keying by hand, then the reply: the same plunger, driven by its own&nbsp;coil.</figcaption>
       </figure>
     </div>
 
@@ -101,26 +101,26 @@
       <p>
         A solenoid is normally either an input or an output. Here it is both. The plunger sits above
         a push button, so pressing it by hand keys Morse into the Arduino; energising the coil pushes
-        that same plunger down, which is how the device answers. One moving part, two roles.
+        that same plunger down, which is how the device answers. One moving part, two&nbsp;roles.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/morse-plunger.svg" width="860" height="316" alt="Left: a finger pushes the plunger into the box. The plunger presses a button, and the Arduino shows the letter on the display. Right: the Arduino sends current through the coil around the plunger, and the magnet pulls the plunger in." loading="lazy" decoding="async">
         </div>
-        <figcaption>One plunger, two jobs. While it answers, the button is ignored, or the telegraph would keep answering itself.</figcaption>
+        <figcaption>One plunger, two jobs. While it answers, the button is ignored, or the telegraph would keep answering&nbsp;itself.</figcaption>
       </figure>
 
       <p>
         The OLED decodes as you key: the current letter large in the middle, its Morse code small
-        underneath, and the sentence growing along the bottom.
+        underneath, and the sentence growing along the&nbsp;bottom.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/morse-display.svg" width="860" height="344" alt="The display with three labels. The large L at the top is the letter being tapped. Below it is its Morse code. At the bottom is the message so far, HEL." loading="lazy" decoding="async">
         </div>
-        <figcaption>In the middle of the word HELLO.</figcaption>
+        <figcaption>In the middle of the word&nbsp;HELLO.</figcaption>
       </figure>
 
       <h2>Four states</h2>
@@ -133,39 +133,43 @@
           <tbody>
             <tr><td>Idle</td><td>The screen shows <em>Ghost Morse</em> and a hint to start tapping.</td></tr>
             <tr><td>Composing</td><td>The letter being keyed is shown large, its Morse code in small print underneath. Committed letters fall down into the sentence at the bottom.</td></tr>
-            <tr><td>Transmitting</td><td>After 7 s of silence the sentence slides off the right edge. The solenoid then keys the message back out while the display rebuilds it letter by letter, in step with the clacking.</td></tr>
-            <tr><td>Result</td><td>The finished sentence holds on screen for 3 s, then back to idle.</td></tr>
+            <tr><td>Transmitting</td><td>After 7&nbsp;s of silence the sentence slides off the right edge. The solenoid then keys the message back out while the display rebuilds it letter by letter, in step with the clacking.</td></tr>
+            <tr><td>Result</td><td>The finished sentence holds on screen for 3&nbsp;s, then back to idle.</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Timing</h2>
       <p>
-        A short press is a dot, a press over 250 ms is a dash. 600 ms of silence commits a letter,
-        1.4 s inserts a word space, and after 7 s the ghost takes over. Everything worth tuning lives
+        A short press is a dot, a press over 250&nbsp;ms is a dash. 600&nbsp;ms of silence commits a letter,
+        1.4&nbsp;s inserts a word space, and after 7&nbsp;s the ghost takes over. Everything worth tuning lives
         in <code>include/config.h</code>, including <code>kUnitMs</code>, the replay speed, where
-        higher values simply give the plunger more time to return between taps.
+        higher values simply give the plunger more time to return between&nbsp;taps.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/morse-timing.svg" width="860" height="392" alt="Top: the message OK tapped by hand, with pauses of more than 600 milliseconds between the letters and more than 7 seconds at the end. Bottom: the answer with the same dots and dashes at a steady pace." loading="lazy" decoding="async">
         </div>
-        <figcaption>Your taps do not have to be even. The answer always comes at a steady pace, 200 ms for a dot and 600 ms for a dash.</figcaption>
+        <figcaption>Your taps do not have to be even. The answer always comes at a steady pace, 200&nbsp;ms for a dot and 600&nbsp;ms for a&nbsp;dash.</figcaption>
       </figure>
       <p>
         The serial monitor mirrors the whole session, including which letters are still reachable
-        from the symbols keyed so far:
+        from the symbols keyed so far. This is the message&nbsp;OK:
       </p>
 
       <div class="diagram">
-<pre>  [.] -&gt; E   possible: E I S H 5
-  [..] -&gt; I   possible: I S H 5
-  [....] -&gt; H   possible: H 5
-  &gt;&gt; "H"
-  [..] -&gt; I   possible: I S H 5
-  &gt;&gt; "HI"
-=== Transmitting: "HI"
+<pre>  [-] -&gt; T   possible: B C D G K M N O Q T X Y Z
+  [--] -&gt; M   possible: G M O Q Z
+  [---] -&gt; O   possible: O
+  &gt;&gt; "O"
+  [-] -&gt; T   possible: B C D G K M N O Q T X Y Z
+  [-.] -&gt; N   possible: B C D K N X Y
+  [-.-] -&gt; K   possible: C K Y
+  &gt;&gt; "OK"
+  &gt;&gt; "OK "
+
+=== Transmitting: "OK"
 === Done.</pre>
       </div>
 
@@ -173,7 +177,7 @@
       <p>
         Type something and the key below taps it out in the proportions the replay uses: a dash
         three dots long, three units between letters, seven between words. The readout mirrors
-        the OLED.
+        the&nbsp;OLED.
       </p>
       <div class="morse" data-morse>
         <form class="morse__form">
@@ -184,7 +188,7 @@
         </form>
         <div class="morse__screen">
           <span class="morse__key" aria-hidden="true"></span>
-          <p class="morse__idle" aria-hidden="true">Ghost Morse<span>type a word, then tap it out</span></p>
+          <p class="morse__idle" aria-hidden="true">Ghost Morse<span>type a word, then tap it&nbsp;out</span></p>
           <output class="morse__letter" data-letter aria-hidden="true"></output>
           <output class="morse__code" data-code aria-hidden="true"></output>
           <output class="morse__sentence" data-sentence aria-live="polite"></output>
@@ -194,24 +198,24 @@
       <h2>Driving the coil</h2>
       <p>
         The interesting part of the electronics is not the switching, it is the power. The solenoid
-        hangs directly on the 9 V rail rather than behind the Arduino's regulator, with a TIP120
-        darlington switching the low side:
+        hangs directly on the 9&nbsp;V rail rather than behind the Arduino's regulator, with a TIP120
+        darlington switching the low&nbsp;side:
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/morse-wiring.svg" width="860" height="456" alt="Circuit diagram. The 9 V supply feeds the Arduino at VIN and the solenoid. The TIP120 connects the other end of the solenoid to GND and is controlled by D9 through a 1 kΩ resistor. The diode lies across the solenoid, the capacitor between 9 V and GND. The button connects D2 to GND." loading="lazy" decoding="async">
         </div>
-        <figcaption>The whole circuit. Supply, Arduino and transistor share one ground.</figcaption>
+        <figcaption>The whole circuit. Supply, Arduino and transistor share one&nbsp;ground.</figcaption>
       </figure>
 
       <p>
         Two components in there are not optional. The <strong>1N5408 flyback diode</strong> catches
         the inductive kick when the coil switches off, which would otherwise punch through the
-        transistor. And the <strong>470–1000 µF bulk capacitor</strong> across the 9 V rail holds it
+        transistor. And the <strong>470–1000 µF bulk capacitor</strong> across the 9&nbsp;V rail holds it
         up during the current spike. Without it the rail dips far enough that the Uno browns out and
         resets in the middle of replaying a message. That failure is what the capacitor is there for,
-        and it took a while to recognise.
+        and it took a while to&nbsp;recognise.
       </p>
 
       <div class="data-table">
@@ -223,8 +227,8 @@
           <tbody>
             <tr><td>Telegraph key</td><td>D2 (to GND, <code>INPUT_PULLUP</code>)</td></tr>
             <tr><td>Solenoid driver (TIP120 base)</td><td>D9</td></tr>
-            <tr><td>OLED CS / DC / RST</td><td>D10 / D7 / D8</td></tr>
-            <tr><td>OLED DIN / CLK</td><td>D11 / D13 (hardware SPI, cannot be moved)</td></tr>
+            <tr><td>OLED CS&nbsp;/ DC&nbsp;/ RST</td><td>D10&nbsp;/ D7&nbsp;/ D8</td></tr>
+            <tr><td>OLED DIN&nbsp;/ CLK</td><td>D11&nbsp;/ D13 (hardware SPI, cannot be moved)</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +238,7 @@
         Each concern gets its own header: a debounced button, a buffer for the current letter's
         symbols, a buffer for the full message, the Morse lookup, the solenoid transmitter, the
         display driver, and a <code>telegraph.h</code> state machine that ties them together. The
-        entry point in <code>main.cpp</code> is just <code>setup</code> and <code>loop</code>.
+        entry point in <code>main.cpp</code> is just <code>setup</code> and&nbsp;<code>loop</code>.
       </p>
 
     </div>
@@ -243,11 +247,11 @@
       <div class="gallery">
         <figure class="figure">
           <img src="../assets/img/projects/ghost-morse-telegraph-inside.jpg" width="800" height="600" alt="Inside the enclosure: wiring, transistor and the OLED module" loading="lazy" decoding="async">
-          <figcaption>Inside the enclosure — driver, wiring and the OLED.</figcaption>
+          <figcaption>Inside the enclosure&nbsp;— driver, wiring and the&nbsp;OLED.</figcaption>
         </figure>
         <figure class="figure">
           <img src="../assets/img/projects/ghost-morse-telegraph-build.jpg" width="1600" height="900" alt="The finished telegraph in a small wooden box with a brass latch" loading="lazy" decoding="async">
-          <figcaption>The finished build. The solenoid pokes out the left side as the key.</figcaption>
+          <figcaption>The finished build. The solenoid pokes out the left side as the&nbsp;key.</figcaption>
         </figure>
       </div>
     </div>
@@ -264,7 +268,7 @@
 
     <nav class="pager reveal" aria-label="More projects">
       <a href="voxel-terraformer.html"><span>← Previous</span><strong>VoxelTerraformer</strong></a>
-      <a href="voxel-pi.html"><span>Next →</span><strong>VoxelPi</strong></a>
+      <a href="voxel-pi.html"><span>Next&nbsp;→</span><strong>VoxelPi</strong></a>
     </nav>
 
   </div>
@@ -272,7 +276,7 @@
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>© 2026 GhostlyActive · Marlon</span>
+    <span>© 2026 GhostlyActive&nbsp;· Marlon</span>
     <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>

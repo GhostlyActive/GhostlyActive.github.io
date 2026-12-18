@@ -63,12 +63,12 @@
 
     <header class="project-header">
       <a class="back-link" href="../index.html#builds">← All builds</a>
-      <p class="project-header__kicker">Own build · 2021</p>
-      <h1>Ghost Engine 3D</h1>
+      <p class="project-header__kicker"><span class="nowrap">Own build</span>&nbsp;· <span class="nowrap">2021</span></p>
+      <h1>Ghost Engine&nbsp;3D</h1>
       <p class="project-header__lede">
-        A 3D game engine built from scratch against the raw Windows API and DirectX 11: no
+        A 3D game engine built from scratch against the raw Windows API and DirectX&nbsp;11: no
         framework, no engine underneath. Window, swap chain, vertex and index buffers, shaders and
-        transforms, then everything a scene needs on top of that.
+        transforms, then everything a scene needs on top of&nbsp;that.
       </p>
       <div class="project-header__actions">
         <a class="btn btn--primary" href="https://github.com/GhostlyActive/Ghost-Engine-3D" rel="noopener">View source</a>
@@ -77,11 +77,11 @@
     </header>
 
     <dl class="specs reveal">
-      <div><dt>Language</dt><dd>C++</dd></div>
-      <div><dt>Graphics API</dt><dd>DirectX 11</dd></div>
-      <div><dt>Platform layer</dt><dd>Win32, written directly</dd></div>
+      <div><dt>Language</dt><dd><span class="nowrap">C++</span></dd></div>
+      <div><dt>Graphics API</dt><dd>DirectX&nbsp;11</dd></div>
+      <div><dt>Platform layer</dt><dd>Win32, written&nbsp;directly</dd></div>
       <div><dt>Tooling</dt><dd>Dear ImGui</dd></div>
-      <div><dt>Renderer</dt><dd>Textured · lit · depth-buffered</dd></div>
+      <div><dt>Renderer</dt><dd>Textured&nbsp;· lit&nbsp;· depth-buffered</dd></div>
     </dl>
 
     <div class="media-block reveal">
@@ -91,7 +91,7 @@
                width="640" height="360"
                autoplay muted loop playsinline preload="metadata"
                aria-label="A lit temple model rotating in the engine with ImGui light controls"></video>
-        <figcaption>Directional lighting driven live from the ImGui panel, with an FPS readout top-left.</figcaption>
+        <figcaption>Directional lighting driven live from the ImGui panel, with an FPS readout&nbsp;top-left.</figcaption>
       </figure>
     </div>
 
@@ -99,22 +99,21 @@
 
       <h2>Built up from nothing</h2>
       <p>
-        The initialisation path — window, swap chain, vertex buffer, shader, index buffer, transform
-        — follows <a href="https://github.com/PardCode" rel="noopener">PardCode</a> and Frank Luna's
-        <em>Introduction to 3D Game Programming with DirectX 11</em>. Past that point the engine goes
-        its own way.
+        The initialisation path&nbsp;— window, swap chain, vertex buffer, shader, index buffer, transform&nbsp;— follows <a href="https://github.com/PardCode" rel="noopener">PardCode</a> and Frank Luna's
+        <em>Introduction to 3D Game Programming with DirectX&nbsp;11</em>. Past that point the engine goes
+        its own&nbsp;way.
       </p>
 
       <h3>What it does</h3>
       <ul>
-        <li><code>.obj</code> model import</li>
+        <li><code>.obj</code> model&nbsp;import</li>
         <li>Texturing</li>
-        <li>Smooth camera movement</li>
-        <li>Input system for keyboard and mouse</li>
-        <li>Lighting, including ambient light</li>
+        <li>Smooth camera&nbsp;movement</li>
+        <li>Input system for keyboard and&nbsp;mouse</li>
+        <li>Lighting, including ambient&nbsp;light</li>
         <li>Window resizing with correct swap-chain recreation</li>
         <li>Depth buffer</li>
-        <li>GUI system built on Dear ImGui</li>
+        <li>GUI system built on Dear&nbsp;ImGui</li>
       </ul>
 
       <h2>From corners to light</h2>
@@ -122,15 +121,14 @@
         Every frame goes through the same steps. The vertex shader moves the corners of all triangles
         onto the screen with three matrices. The depth buffer makes sure that only the closest
         triangle counts. The pixel shader then looks up the marble in the texture and adds the light:
-        a basic part from all sides, and a part that depends on how directly a surface faces the
-        light.
+        a basic part from all sides, and a part that depends on how directly a surface faces the&nbsp;light.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/engine-3d-steps.jpg" width="1720" height="636" alt="The same temple in four steps. 1: only the lines between the corners. 2: a gray picture in which near parts are bright and distant ones are dark. 3: the temple with a marble texture. 4: the finished temple, with a bright front and dark sides." loading="lazy" decoding="async">
         </div>
-        <figcaption>Shown with the temple from the repository and calculated with the formulas of the engine.</figcaption>
+        <figcaption>Shown with the temple from the repository and calculated with the formulas of the&nbsp;engine.</figcaption>
       </figure>
 
       <h2>Resizing is where it breaks</h2>
@@ -142,8 +140,7 @@
         <code>ResizeBuffers</code>, fetch the new back buffer, build both views again, reset the
         viewport. Leave one reference alive and the call fails with
         <code>DXGI_ERROR_INVALID_CALL</code> while the window keeps showing a stretched frame.
-        Getting that sequence right once, in one place, is what made every later feature safe to
-        add.
+        Getting that sequence right once, in one place, is what made every later feature safe to&nbsp;add.
       </p>
 
       <h2>Why the tool layer mattered</h2>
@@ -152,7 +149,7 @@
         camera translation and ambient values are all editable at runtime, which turns a shader
         question that would otherwise be a recompile-and-relaunch cycle into a slider you drag. On a
         project where you are also writing the renderer, that feedback loop is what makes progress
-        possible at all.
+        possible at&nbsp;all.
       </p>
 
     </div>
@@ -165,7 +162,7 @@
                  width="640" height="360"
                  muted loop playsinline preload="none" controls
                  aria-label="The ImGui tool layer being used to manipulate the scene"></video>
-          <figcaption>The GUI system driving the scene at runtime.</figcaption>
+          <figcaption>The GUI system driving the scene at&nbsp;runtime.</figcaption>
         </figure>
         <figure class="figure">
           <video src="../assets/img/projects/ghost-engine-3d-mesh.mp4"
@@ -173,15 +170,15 @@
                  width="690" height="388"
                  muted loop playsinline preload="none" controls
                  aria-label="An imported mesh rotating in the engine"></video>
-          <figcaption>Imported <code>.obj</code> geometry under the lighting pass.</figcaption>
+          <figcaption>Imported <code>.obj</code> geometry under the lighting&nbsp;pass.</figcaption>
         </figure>
         <figure class="figure">
           <img src="../assets/img/projects/ghost-engine-3d-texture.jpg" width="998" height="694" alt="A textured cube rendered by the engine" loading="lazy" decoding="async">
-          <figcaption>Texture sampling on a cube.</figcaption>
+          <figcaption>Texture sampling on a&nbsp;cube.</figcaption>
         </figure>
         <figure class="figure">
           <img src="../assets/img/projects/ghost-engine-3d-pyramid-lit.jpg" width="991" height="690" alt="A pyramid with a different colour at each corner" loading="lazy" decoding="async">
-          <figcaption>How it began: a pyramid with a different colour at each corner.</figcaption>
+          <figcaption>How it began: a pyramid with a different colour at each&nbsp;corner.</figcaption>
         </figure>
       </div>
     </div>
@@ -191,13 +188,13 @@
       <button class="video" type="button" data-video-id="ZwqW2sLskIs" data-video-title="Ghost Engine 3D — Part 1">
         <img src="../assets/img/video/ZwqW2sLskIs.jpg" width="960" height="540" alt="Ghost Engine 3D running, part one of the video series" loading="lazy" decoding="async">
         <span class="video__play"><svg aria-hidden="true"><use href="#i-play"></use></svg></span>
-        <span class="visually-hidden">Play video: Ghost Engine 3D — Part 1</span>
+        <span class="visually-hidden">Play video: Ghost Engine&nbsp;3D&nbsp;— Part&nbsp;1</span>
       </button>
     </div>
 
     <nav class="pager reveal" aria-label="More projects">
-      <a href="ghost-engine-classic-2d.html"><span>← Previous</span><strong>Ghost Engine Classic 2D</strong></a>
-      <a href="ghost-pixel-lab.html"><span>Next →</span><strong>Ghost Pixel Lab</strong></a>
+      <a href="ghost-engine-classic-2d.html"><span>← Previous</span><strong>Ghost Engine Classic&nbsp;2D</strong></a>
+      <a href="ghost-pixel-lab.html"><span>Next&nbsp;→</span><strong>Ghost Pixel Lab</strong></a>
     </nav>
 
   </div>
@@ -205,7 +202,7 @@
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>© 2026 GhostlyActive · Marlon</span>
+    <span>© 2026 GhostlyActive&nbsp;· Marlon</span>
     <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>

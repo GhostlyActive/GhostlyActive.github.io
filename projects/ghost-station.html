@@ -59,12 +59,12 @@
 
     <header class="project-header">
       <a class="back-link" href="../index.html#builds">← All builds</a>
-      <p class="project-header__kicker">Own build · 2022</p>
+      <p class="project-header__kicker"><span class="nowrap">Own build</span>&nbsp;· <span class="nowrap">2022</span></p>
       <h1>Ghost Station</h1>
       <p class="project-header__lede">
         A game console built on an Arduino that plays classic games from swappable cartridges, the
         way consoles used to. It has a colour display, arcade buttons and a real cartridge slot,
-        because the games are not baked into the firmware.
+        because the games are not baked into the&nbsp;firmware.
       </p>
       <div class="project-header__actions">
         <a class="btn btn--primary" href="https://github.com/GhostlyActive/Ghost-Station" rel="noopener">View source</a>
@@ -73,10 +73,10 @@
 
     <dl class="specs reveal">
       <div><dt>MCU</dt><dd>Arduino (AVR)</dd></div>
-      <div><dt>Display</dt><dd>1.5" RGB OLED module</dd></div>
-      <div><dt>Storage</dt><dd>microSD over SPI</dd></div>
-      <div><dt>Bootloader</dt><dd>avr_boot, burned via ISP</dd></div>
-      <div><dt>Language</dt><dd>C++</dd></div>
+      <div><dt>Display</dt><dd>1.5" RGB OLED&nbsp;module</dd></div>
+      <div><dt>Storage</dt><dd>microSD over&nbsp;SPI</dd></div>
+      <div><dt>Bootloader</dt><dd>avr_boot, burned via&nbsp;ISP</dd></div>
+      <div><dt>Language</dt><dd><span class="nowrap">C++</span></dd></div>
     </dl>
 
     <div class="media-block reveal">
@@ -86,7 +86,7 @@
                width="320" height="180"
                autoplay muted loop playsinline preload="metadata"
                aria-label="Swapping SD cards to switch between games on the console"></video>
-        <figcaption>Swapping the card swaps the game. The console reflashes itself on restart.</figcaption>
+        <figcaption>Swapping the card swaps the game. The console reflashes itself on&nbsp;restart.</figcaption>
       </figure>
     </div>
 
@@ -97,38 +97,38 @@
         A normal Arduino sketch is the firmware: to change the game you reflash the board from a PC.
         Ghost Station moves that step onto the console itself. The stock bootloader is replaced with
         <strong>avr_boot</strong>, which can read a compiled binary off an SD card and write it into
-        flash on its own.
+        flash on its&nbsp;own.
       </p>
       <p>
         So a cartridge is just a microSD card holding one file. Build the game in the Arduino editor,
         convert the resulting <code>.hex</code> into a binary called <code>FIRMWARE.BIN</code>, drop it
-        on the card. Push the card in, restart, and the console flashes itself and boots the new game.
+        on the card. Push the card in, restart, and the console flashes itself and boots the new&nbsp;game.
       </p>
 
       <figure class="figure drawing">
         <div class="drawing__scroll">
           <img src="../assets/img/diagrams/station-changing-games.jpg" width="1720" height="564" alt="Four steps. 1: a card with a game is put into the card slot. 2: after a reset, the bootloader in the Arduino starts first, while the old game is still in the memory. 3: the new game is copied from the card into the Arduino. 4: the display shows the intro with the name Ghost Station." loading="lazy" decoding="async">
         </div>
-        <figcaption>Without a card in the slot, the last game simply starts again.</figcaption>
+        <figcaption>Without a card in the slot, the last game simply starts&nbsp;again.</figcaption>
       </figure>
 
       <p>
         Getting there needs an ISP programmer and a second Arduino to burn the bootloader in the
-        first place. A one-time step, but the one that makes everything after it possible.
+        first place. A one-time step, but the one that makes everything after it&nbsp;possible.
       </p>
 
       <h2>The intro</h2>
       <p>
         Switching games plays an intro animation first, in the spirit of the PlayStation 2 boot
         sequence. It is pure theatre and it is the detail that makes the thing feel like a console
-        rather than a dev board with buttons soldered on.
+        rather than a dev board with buttons soldered&nbsp;on.
       </p>
 
       <h2>Where it stands</h2>
       <p>
         Working: the cartridge system, the intro, and two games: Flappy Bird and a small raycaster.
         Still open: more games, polishing the existing ones, and reworking the hardware case. The version in the photos is
-        a bare board with arcade buttons, which works but is not the enclosure it deserves.
+        a bare board with arcade buttons, which works but is not the enclosure it&nbsp;deserves.
       </p>
 
     </div>
@@ -137,7 +137,7 @@
       <div class="gallery gallery--four">
         <figure class="figure">
           <img src="../assets/img/projects/ghost-station-almost-finished.jpg" width="900" height="1200" alt="The assembled board: OLED module, Arduino Nano, SD card reader and five yellow arcade buttons" loading="lazy" decoding="async">
-          <figcaption>The board: OLED, Arduino Nano, card reader and buttons.</figcaption>
+          <figcaption>The board: OLED, Arduino Nano, card reader and&nbsp;buttons.</figcaption>
         </figure>
         <figure class="figure">
           <video src="../assets/img/projects/ghost-station-intro.mp4"
@@ -145,22 +145,22 @@
                  width="320" height="234"
                  muted loop playsinline preload="none" controls
                  aria-label="The PlayStation-style intro animation playing on the console"></video>
-          <figcaption>The intro animation between games.</figcaption>
+          <figcaption>The intro animation between&nbsp;games.</figcaption>
         </figure>
         <figure class="figure">
           <img src="../assets/img/projects/ghost-station-kit.jpg" width="800" height="584" alt="Components laid out before assembly" loading="lazy" decoding="async">
-          <figcaption>Components before assembly.</figcaption>
+          <figcaption>Components before&nbsp;assembly.</figcaption>
         </figure>
         <figure class="figure">
           <img src="../assets/img/projects/ghost-station-case.jpg" width="800" height="701" alt="The console in its case" loading="lazy" decoding="async">
-          <figcaption>The current case — due for a rework.</figcaption>
+          <figcaption>The current case&nbsp;— due for a&nbsp;rework.</figcaption>
         </figure>
       </div>
     </div>
 
     <nav class="pager reveal" aria-label="More projects">
       <a href="voxel-pi.html"><span>← Previous</span><strong>VoxelPi</strong></a>
-      <a href="ghost-engine-classic-2d.html"><span>Next →</span><strong>Ghost Engine Classic 2D</strong></a>
+      <a href="ghost-engine-classic-2d.html"><span>Next&nbsp;→</span><strong>Ghost Engine Classic&nbsp;2D</strong></a>
     </nav>
 
   </div>
@@ -168,7 +168,7 @@
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>© 2026 GhostlyActive · Marlon</span>
+    <span>© 2026 GhostlyActive&nbsp;· Marlon</span>
     <span><a href="../index.html">Back to all projects</a></span>
   </div>
 </footer>

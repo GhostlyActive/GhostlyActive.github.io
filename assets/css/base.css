@@ -53,6 +53,12 @@ p {
   text-wrap: pretty;
 }
 
+/* Firefox may break "C++" between the two plus signs, and every browser may
+   break "ESP32-S3" after the hyphen. */
+.nowrap {
+  white-space: nowrap;
+}
+
 a {
   color: inherit;
 }

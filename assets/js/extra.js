@@ -28,6 +28,26 @@ function decodeKey(text) {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
+const NO_BREAK_SPACE = "\u00a0";
+
+/**
+ * Keeps together what a line break would tear apart: a number and its unit,
+ * a name and its number, a dash and the word before it, and the last two
+ * words of a text. The cards in index.html have these spaces in their markup;
+ * the texts here only exist after decryption.
+ */
+function keepTogether(text) {
+  return text
+    .replace(/(\d) (KB|MB|GB|MHz|kHz|Hz|ms|fps|px|V|m|s)\b/g, `$1${NO_BREAK_SPACE}$2`)
+    .replace(/\b(Engine|Expo|DirectX|Pi|Mega) (\d\w*)/g, `$1${NO_BREAK_SPACE}$2`)
+    .replace(/ ([—–·→+/&])(?= |$)/g, `${NO_BREAK_SPACE}$1`)
+    .replace(/(\S+) (\S{1,11})$/, (match, before, last) =>
+      before.length + last.length <= 19 && !/[—–·→+/&]$/.test(before)
+        ? `${before}${NO_BREAK_SPACE}${last}`
+        : match,
+    );
+}
+
 function buildCard(card) {
   const article = document.createElement("article");
   article.className = "reel-card reveal is-visible";
@@ -78,12 +98,12 @@ function buildCard(card) {
   body.className = "reel-card__body";
 
   const heading = document.createElement("h3");
-  heading.textContent = card.title;
+  heading.textContent = keepTogether(card.title);
   body.append(heading);
 
   if (card.description) {
     const text = document.createElement("p");
-    text.textContent = card.description;
+    text.textContent = keepTogether(card.description);
     body.append(text);
   }
 
@@ -100,7 +120,7 @@ function buildCard(card) {
   if (card.meta) {
     const meta = document.createElement("p");
     meta.className = "reel-card__meta";
-    meta.textContent = card.meta;
+    meta.textContent = keepTogether(card.meta);
     body.append(meta);
   }
 
